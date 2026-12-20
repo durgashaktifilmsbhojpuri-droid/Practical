@@ -2,7 +2,7 @@ import os
 import re
 from pathlib import Path
 
-BOOTSTRAP_MARKER = "practical:using-practical bootstrap for hermes"
+BOOTSTRAP_MARKER = "practical:practical bootstrap for hermes"
 
 
 def _skills_dir() -> str:
@@ -23,7 +23,7 @@ def _skills_dir() -> str:
         os.path.realpath(os.path.join(here, "skills")),
     )
     for cand in candidates:
-        if os.path.isfile(os.path.join(cand, "using-practical", "SKILL.md")):
+        if os.path.isfile(os.path.join(cand, "practical", "SKILL.md")):
             return cand
     raise RuntimeError(
         "practical plugin: cannot find the skills/ tree "
@@ -58,13 +58,13 @@ def _frontmatter_value(content: str, key: str) -> str:
 
 def _build_bootstrap(skills_dir: str) -> str:
     with open(
-        os.path.join(skills_dir, "using-practical", "SKILL.md"),
+        os.path.join(skills_dir, "practical", "SKILL.md"),
         encoding="utf-8",
     ) as f:
         body = _strip_frontmatter(f.read())
 
     tools_path = os.path.join(
-        skills_dir, "using-practical", "references", "hermes-tools.md"
+        skills_dir, "practical", "references", "hermes-tools.md"
     )
     with open(tools_path, encoding="utf-8") as f:
         tool_mapping = f.read().strip()
@@ -73,14 +73,14 @@ def _build_bootstrap(skills_dir: str) -> str:
         f"<EXTREMELY_IMPORTANT>\n"
         f"{BOOTSTRAP_MARKER}\n\n"
         f"You have practical.\n\n"
-        f"The using-practical skill content is included below and is already "
+        f"The practical skill content is included below and is already "
         f"loaded for this Hermes session. Follow it now. "
-        f"Do not try to load using-practical again.\n\n"
+        f"Do not try to load practical again.\n\n"
         f"{body}\n\n"
         f"## Loading Practical Skills on Hermes\n\n"
         f"Practical skills are registered with Hermes' native skill loader: "
         f'invoke one with `skill_view("practical:skill-name")` '
-        f'(for example `skill_view("practical:brainstorming")`). '
+        f'(for example `skill_view("practical:discovering-requirements")`). '
         f"If a namespaced lookup returns 'not found', read the skill file "
         f"directly instead:\n"
         f'`read_file("{skills_dir}/skill-name/SKILL.md")`\n\n'

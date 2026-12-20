@@ -41,7 +41,7 @@ Once it's teased a spec out of the conversation, it shows it to you in chunks sh
 
 After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. 
 
-Next up, once you say "go", it launches a *subagent-driven-development* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
+Next up, once you say "go", it launches a *orchestrating-subagent-builds* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
 
 There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Practical.
 
@@ -90,7 +90,7 @@ agy plugin install https://github.com/durgashaktifilmsbhojpuri-droid/Practical
 ```
 
 Antigravity lists each installed skill's description, and the description of
-the `using-practical` skill prompts the model to load that skill at the start
+the `practical` skill prompts the model to load that skill at the start
 of a conversation. Reinstall with the same command to update.
 
 ### Codex App
@@ -248,7 +248,7 @@ For local development, run Pi with this checkout loaded as a temporary package:
 pi -e /path/to/practical
 ```
 
-The Pi package loads the Practical skills and a small extension that injects the `using-practical` bootstrap into every provider request (including after compaction). Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
+The Pi package loads the Practical skills and a small extension that injects the `practical` bootstrap into every provider request (including after compaction). Pi has native skills, so no compatibility `Skill` tool is required. Subagent and task-list tools remain optional Pi companion packages.
 
 ### Qwen Code
 
@@ -280,7 +280,7 @@ turn loses the bootstrap — start a fresh session if skills stop triggering.
 
 ### Muse
 
-Practical is available as a native Muse plugin — same repo, same skills, all harnesses. The `using-practical` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Cursor, and the other hook-based harnesses — no per-session opt-in.
+Practical is available as a native Muse plugin — same repo, same skills, all harnesses. The `practical` bootstrap is injected via the native `SessionStart` hook alongside Claude Code, Cursor, and the other hook-based harnesses — no per-session opt-in.
 
 - Install from a local checkout:
 
@@ -303,29 +303,29 @@ Practical is available as a native Muse plugin — same repo, same skills, all h
   muse plugins update practical
   ```
 
-Restart any active Muse sessions after installing so the `SessionStart` hook takes effect — skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` — a working install auto-triggers `brainstorming` before any code is written. Version is tracked in `.version-bump.json` so `scripts/bump-version.sh` keeps it in sync.
+Restart any active Muse sessions after installing so the `SessionStart` hook takes effect — skills are active immediately, hooks require approval on first install. To verify, start a fresh session and send `Let's make a react todo list` — a working install auto-triggers `discovering-requirements` before any code is written. Version is tracked in `.version-bump.json` so `scripts/bump-version.sh` keeps it in sync.
 
 ## The Basic Workflow
 
-1. **brainstorming** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it, then plays its understanding back for correction. Small changes get a short design doc; projects get a written design document a builder could plan from.
+1. **discovering-requirements** - Activates before building anything. Draws out what you actually want, and why, through questions that get you describing it, then plays its understanding back for correction. Small changes get a short design doc; projects get a written design document a builder could plan from.
 
-2. **writing-plans** - Activates with approved design. Breaks work into bite-sized tasks. Every task has exact file paths and verification steps.
+2. **drafting-implementation-plans** - Activates with approved design. Breaks work into bite-sized tasks. Every task has exact file paths and verification steps.
 
-3. **using-git-worktrees** - Activates at execution start (after plan approval). Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
+3. **isolating-workspaces** - Activates at execution start (after plan approval). Creates isolated workspace on new branch, runs project setup, verifies clean test baseline.
 
-4. **subagent-driven-development** or **executing-plans** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).
+4. **orchestrating-subagent-builds** or **running-plans-inline** - Activates with plan. Either dispatches a fresh subagent per task with a review after each (most thorough), or implements every task inline in the current session with one fresh review of the whole branch at the end (cheapest).
 
-5. **test-driven-development** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.
+5. **building-test-first** - Activates during implementation. Enforces RED-GREEN-REFACTOR: write failing test, watch it fail, write minimal code, watch it pass, commit. Deletes code written before tests.
 
-6. **requesting-code-review** - Activates on whole branches, milestones, or before merging. Reviews against plan, reports issues by severity. Critical issues block progress.
+6. **commissioning-code-review** - Activates on whole branches, milestones, or before merging. Reviews against plan, reports issues by severity. Critical issues block progress.
 
-7. **finishing-a-development-branch** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep), cleans up worktree.
+7. **landing-completed-work** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep), cleans up worktree.
 
 **The agent checks for relevant skills before any task.** Mandatory workflows, not suggestions.
 
 ## When Something Goes Wrong
 
-Sometimes a session misbehaves: a skill fires when it shouldn't, stays silent when it should, or the agent ignores its plan, repeats work, or burns more tokens than you'd expect. Ask your coding agent to "figure out what went wrong with practical in this session" and it will invoke the **diagnosing-practical** skill. To examine an earlier session, name it: "figure out what went wrong with practical in session `<id>`".
+Sometimes a session misbehaves: a skill fires when it shouldn't, stays silent when it should, or the agent ignores its plan, repeats work, or burns more tokens than you'd expect. Ask your coding agent to "figure out what went wrong with practical in this session" and it will invoke the **diagnosing-session-failures** skill. To examine an earlier session, name it: "figure out what went wrong with practical in session `<id>`".
 
 The skill reads the session transcript, reports what happened with line-level evidence, and, if you want, packages a scrubbed bundle for a bug report.
 
@@ -342,27 +342,27 @@ Practical is built by [durgashaktifilmsbhojpuri-droid](https://blog.fsck.com) an
 ### Skills Library
 
 **Testing**
-- **test-driven-development** - RED-GREEN-REFACTOR cycle (includes `writing-good-tests.md` reference)
+- **building-test-first** - RED-GREEN-REFACTOR cycle (includes `writing-good-tests.md` reference)
 
 **Debugging**
-- **systematic-debugging** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
-- **verification-before-completion** - Ensure it's actually fixed
-- **diagnosing-practical** - Work out what went wrong in a session, with evidence; export a scrubbed bundle or file an issue
+- **tracing-root-causes** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
+- **verifying-with-evidence** - Ensure it's actually fixed
+- **diagnosing-session-failures** - Work out what went wrong in a session, with evidence; export a scrubbed bundle or file an issue
 
 **Collaboration** 
-- **brainstorming** - Drawing out intent before building
-- **writing-plans** - Detailed implementation plans
-- **executing-plans** - Inline plan execution: one context, one final review
-- **dispatching-parallel-agents** - Concurrent subagent workflows
-- **requesting-code-review** - Pre-review checklist
-- **receiving-code-review** - Responding to feedback
-- **using-git-worktrees** - Parallel development branches
-- **finishing-a-development-branch** - Merge/PR decision workflow
-- **subagent-driven-development** - Fast iteration with single-pass task review (spec compliance + code quality)
+- **discovering-requirements** - Drawing out intent before building
+- **drafting-implementation-plans** - Detailed implementation plans
+- **running-plans-inline** - Inline plan execution: one context, one final review
+- **coordinating-parallel-agents** - Concurrent subagent workflows
+- **commissioning-code-review** - Pre-review checklist
+- **evaluating-review-feedback** - Responding to feedback
+- **isolating-workspaces** - Parallel development branches
+- **landing-completed-work** - Merge/PR decision workflow
+- **orchestrating-subagent-builds** - Fast iteration with single-pass task review (spec compliance + code quality)
 
 **Meta**
-- **writing-skills** - Create new skills following best practices (includes testing methodology)
-- **using-practical** - Introduction to the skills system
+- **authoring-skills** - Create new skills following best practices (includes testing methodology)
+- **practical** - Introduction to the skills system
 
 ## Philosophy
 
@@ -380,12 +380,12 @@ The general contribution process for Practical is below. Keep in mind that we do
 1. Fork the repository
 2. Switch to the 'dev' branch
 3. Create a branch for your work
-4. Follow the `writing-skills` skill for creating and testing new and modified skills
+4. Follow the `authoring-skills` skill for creating and testing new and modified skills
 5. Submit a PR, filling in every section of the pull request template, including the summary a human writes in their own words.
 
 Skill-behavior tests use the Quorum eval harness from [practical-evals](https://github.com/prime-radiant-inc/practical-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
 
-See `skills/writing-skills/SKILL.md` for the complete guide.
+See `skills/authoring-skills/SKILL.md` for the complete guide.
 
 ## Updating
 

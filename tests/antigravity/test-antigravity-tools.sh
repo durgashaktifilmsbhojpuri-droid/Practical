@@ -11,8 +11,8 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 
-MAPPING="$REPO_ROOT/skills/using-practical/references/antigravity-tools.md"
-SKILL="$REPO_ROOT/skills/using-practical/SKILL.md"
+MAPPING="$REPO_ROOT/skills/practical/references/antigravity-tools.md"
+SKILL="$REPO_ROOT/skills/practical/SKILL.md"
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 

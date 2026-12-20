@@ -15,7 +15,7 @@ run_present_file_check() {
 }
 
 run_missing_file_check() {
-    mv "$PRACTICAL_SKILLS_DIR/using-practical/SKILL.md" "$TEST_HOME/using-practical.SKILL.md.bak"
+    mv "$PRACTICAL_SKILLS_DIR/practical/SKILL.md" "$TEST_HOME/practical.SKILL.md.bak"
 
     node "$SCRIPT_DIR/test-bootstrap-caching.mjs" "$PRACTICAL_PLUGIN_FILE" missing
 }

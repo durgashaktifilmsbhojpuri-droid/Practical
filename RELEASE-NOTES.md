@@ -103,7 +103,7 @@ Thanks to @Navaneethp007, @khughitt, @robinsoncptdit, @Petrit-Halabaku, @dastinl
 
 ### Hermes Agent
 
-- **The guide uses full skill names like `practical:brainstorming`.** Hermes could fail to find a skill by its short name. Thanks @ovijincom for the report. (#2157, #2745)
+- **The guide uses full skill names like `practical:discovering-requirements`.** Hermes could fail to find a skill by its short name. Thanks @ovijincom for the report. (#2157, #2745)
 - **The guide shows how to call `delegate_task` with arguments Hermes accepts.** The old example passed an unsupported `toolsets` argument. Thanks @ovijincom for the report. (#2157, #2745)
 
 ### Gemini CLI
@@ -135,7 +135,7 @@ Thanks to @Navaneethp007, @khughitt, @robinsoncptdit, @Petrit-Halabaku, @dastinl
 
 ## v7.0.2 (2026-11-03)
 
-This release further tunes brainstorming's questions. It asks fewer of them, starts by asking why, and when there's a choice to make it gives you options to pick from. It also fixes bootstrap problems on six harnesses, and makes the SDD and executing-plans helper scripts much harder to point at the wrong repository or the wrong task.
+This release further tunes brainstorming's questions. It asks fewer of them, starts by asking why, and when there's a choice to make it gives you options to pick from. It also fixes bootstrap problems on six harnesses, and makes the SDD and running-plans-inline helper scripts much harder to point at the wrong repository or the wrong task.
 
 ### Brainstorming
 
@@ -161,11 +161,11 @@ Thanks to @mbcrawfo and everyone on #2530 who sent transcripts and tested 7.0.1.
 
 ### Hermes Agent
 
-- **`delegate_task` subagents no longer get the controller's bootstrap.** Every child started with an empty history, so each one looked like a new session and got the full bootstrap, and some started by loading `using-practical` instead of doing their task. Thanks @thealps01-netizen for the report. (#2536, #2596)
+- **`delegate_task` subagents no longer get the controller's bootstrap.** Every child started with an empty history, so each one looked like a new session and got the full bootstrap, and some started by loading `practical` instead of doing their task. Thanks @thealps01-netizen for the report. (#2536, #2596)
 
 ### OpenCode
 
-- **The bootstrap tells the model to use bare skill ids.** OpenCode registers skills as `brainstorming`, not `practical:brainstorming`, so a model that copied the namespaced form from the bootstrap got "skill not found" and went on without the skill. Thanks @shiluoluo16 for the report. (#2583, #2597)
+- **The bootstrap tells the model to use bare skill ids.** OpenCode registers skills as `discovering-requirements`, not `practical:discovering-requirements`, so a model that copied the namespaced form from the bootstrap got "skill not found" and went on without the skill. Thanks @shiluoluo16 for the report. (#2583, #2597)
 - **A prompt that mentions `EXTREMELY_IMPORTANT` no longer turns the bootstrap off.** The plugin decided the bootstrap was already there if the first message contained that word, so asking "is there an EXTREMELY_IMPORTANT block in your context?" was enough to drop it. It now looks for the bootstrap's own first line. Thanks @Swift22 for the report. (#2197, #2600)
 - **OpenCode 2's compaction and generate requests carry the bootstrap.** Without it, the compaction request, the largest of the session, missed the prompt cache. Thanks @tpischke for the report and measurements. (#2391, #2601)
 
@@ -210,16 +210,16 @@ If brainstorming's questions in 7.0.1 still don't feel right, please comment on 
 
 After a compaction, Claude Code re-attaches each skill cut off at 20,000 characters, so anything past that point is gone for the rest of the session. In one reported session, subagent-driven development lost its five-round limit and ran 18 fix rounds on one task. Thanks @dan-1492 for the report. (#2481)
 
-- **`subagent-driven-development`** moves the fix loop, final review, report handling, resuming, preflight, batching, and cannot-verify guidance into `references/`. It reads each file from disk at the step that needs it. (#2565)
-- **`writing-skills`** moves its supporting docs, the SKILL.md template and discovery guidance, bulletproofing, and flowchart conventions into `references/`. (#2564)
-- **`executing-plans`** drops its Example Workflow, which repeated rules stated above it. (#2563)
+- **`orchestrating-subagent-builds`** moves the fix loop, final review, report handling, resuming, preflight, batching, and cannot-verify guidance into `references/`. It reads each file from disk at the step that needs it. (#2565)
+- **`authoring-skills`** moves its supporting docs, the SKILL.md template and discovery guidance, bulletproofing, and flowchart conventions into `references/`. (#2564)
+- **`running-plans-inline`** drops its Example Workflow, which repeated rules stated above it. (#2563)
 - `tests/skill-size/test-skill-size.sh` fails when any `SKILL.md` reaches 20,000 bytes. (#2565)
 
 ### Contributing
 
 - **Issue and PR templates now ask who is filing and what their human partner asked for, plus a summary of under 200 words written by a human.** The bug report also asks how you confirmed the problem doesn't happen without Practical. (#2569)
 - **We don't accept agent-written PRs that fix someone else's issue unless a maintainer asked for one.** If your human partner hit the same problem, add their report to the existing issue. The PR template, `AGENTS.md`, and the README say so. (#2569)
-- **`diagnosing-practical` adds the same two sections to the issues it drafts** and won't file one while the summary is a placeholder. Its prefilled link now opens the Bug Report template; we removed the Session Diagnosis Report template. (#2569)
+- **`diagnosing-session-failures` adds the same two sections to the issues it drafts** and won't file one while the summary is a placeholder. Its prefilled link now opens the Bug Report template; we removed the Session Diagnosis Report template. (#2569)
 
 ## v7.0.0 (2026-10-09)
 
@@ -239,7 +239,7 @@ This release also adds a native plugin manifest for the Antigravity Marketplace 
 ### Antigravity
 
 - **`agy plugin install https://github.com/durgashaktifilmsbhojpuri-droid/Practical` now installs Practical as a native Antigravity plugin.** We added `.antigravity-plugin/plugin.json` with the Marketplace display name, logo, and suggested prompts. Previously, agy fell back to importing the repo as a Gemini CLI extension, then rejected the copied Claude-format hooks file on every session with `invalid hook "hooks": command hook must specify 'command'`. The install command stays the same. (#2479)
-- **Practical bootstraps on Antigravity through skill discovery.** Antigravity has no session-start hook event, but it shows the model each installed skill's description, and `using-practical`' "Use when starting any conversation" prompts the model to load it. We verified this on agy 1.3.1 across 12 runs: "Let's make a react todo list" and "add a settings page" triggered brainstorming before any code, and a failing test triggered systematic-debugging before any edit. We also corrected the README and porting guide, which described a session-start hook and install script that never existed. (#2479)
+- **Practical bootstraps on Antigravity through skill discovery.** Antigravity has no session-start hook event, but it shows the model each installed skill's description, and `practical`' "Use when starting any conversation" prompts the model to load it. We verified this on agy 1.3.1 across 12 runs: "Let's make a react todo list" and "add a settings page" triggered brainstorming before any code, and a failing test triggered tracing-root-causes before any edit. We also corrected the README and porting guide, which described a session-start hook and install script that never existed. (#2479)
 
 ### Hooks
 
@@ -271,7 +271,7 @@ This release also adds a native plugin manifest for the Antigravity Marketplace 
 
 ## v6.4.2 (2026-09-25)
 
-`writing-plans` produces leaner plans, faster. Plans now record the decisions an implementer needs (signatures, test assertions, the spec's values) instead of writing out the code. Some frontier models, including Opus 5.5, could get overzealous during plan writing and, with certain prompting, would sometimes try to implement the entire project while designing the plan. The new skill keeps planning focused on the plan. When we reproduced the original report, the scratch builds went away, and plans took a quarter of the time and about a third of the tokens. Thanks to Harper Reed for the report and session bundle. (#2333)
+`drafting-implementation-plans` produces leaner plans, faster. Plans now record the decisions an implementer needs (signatures, test assertions, the spec's values) instead of writing out the code. Some frontier models, including Opus 5.5, could get overzealous during plan writing and, with certain prompting, would sometimes try to implement the entire project while designing the plan. The new skill keeps planning focused on the plan. When we reproduced the original report, the scratch builds went away, and plans took a quarter of the time and about a third of the tokens. Thanks to Harper Reed for the report and session bundle. (#2333)
 
 ### Writing Plans
 
@@ -289,17 +289,17 @@ This release also adds a native plugin manifest for the Antigravity Marketplace 
 
 v6.4.0 was never shipped. v6.4.1 is the first release with these changes. It holds back the new `proving-it-works-with-a-movie` skill, which is getting cleanup and robustness work and will return in a later release.
 
-The new `diagnosing-practical` skill figures out what went wrong in a session. `executing-plans` is rebuilt as Native execution, a cheaper alternative to subagent-driven development. This release also adds support for three new harnesses: OpenCode 2.0, Muse, and Qwen Code.
+The new `diagnosing-session-failures` skill figures out what went wrong in a session. `running-plans-inline` is rebuilt as Native execution, a cheaper alternative to subagent-driven development. This release also adds support for three new harnesses: OpenCode 2.0, Muse, and Qwen Code.
 
 ### New Skills
 
-- **`diagnosing-practical`**: when a session goes wrong (repeated work, an ignored plan, a skill that didn't fire, a surprising bill), ask your agent to "figure out what went wrong with practical in this session." It pins down the problem with you, reads the transcripts on disk, and reports what happened with `path:line` evidence for every finding. On request it builds a scrubbed bundle or drafts a GitHub issue for your approval, with the cited evidence left intact. Works on the current session or a past one. (#2236, #2287)
+- **`diagnosing-session-failures`**: when a session goes wrong (repeated work, an ignored plan, a skill that didn't fire, a surprising bill), ask your agent to "figure out what went wrong with practical in this session." It pins down the problem with you, reads the transcripts on disk, and reports what happened with `path:line` evidence for every finding. On request it builds a scrubbed bundle or drafts a GitHub issue for your approval, with the cited evidence left intact. Works on the current session or a past one. (#2236, #2287)
 
 ### Executing Plans
 
-**Heads up:** `executing-plans` no longer stops every few tasks to check in with you. It runs the whole plan, then gets one review at the end.
+**Heads up:** `running-plans-inline` no longer stops every few tasks to check in with you. It runs the whole plan, then gets one review at the end.
 
-- **Native (inline) execution is now a real mode.** `executing-plans` was a 64-line stub that measured the same as running with no plugin at all. It is rebuilt: the session implements every task itself under the same workspace, ledger, and stopping rules as subagent-driven development, then dispatches one fresh whole-branch review on the most capable model. `task-start` and `task-done` helpers keep the ledger and test log honest. It is the cheapest way to run a plan and runs well on a mid-tier session model. (#2318)
+- **Native (inline) execution is now a real mode.** `running-plans-inline` was a 64-line stub that measured the same as running with no plugin at all. It is rebuilt: the session implements every task itself under the same workspace, ledger, and stopping rules as subagent-driven development, then dispatches one fresh whole-branch review on the most capable model. `task-start` and `task-done` helpers keep the ledger and test log honest. It is the cheapest way to run a plan and runs well on a mid-tier session model. (#2318)
 - **The plan handoff offers two approaches, Subagent-driven and Native,** says what each costs, and recommends one for this plan with a reason drawn from the plan. If you already chose one, it keeps your choice. (#2258, #2318)
 
 ### Writing Plans
@@ -340,7 +340,7 @@ The new `diagnosing-practical` skill figures out what went wrong in a session. `
 ### Documentation
 
 - `docs/testing.md` describes the Quorum eval lab, replacing stale Drill references and commands. (#2135)
-- README: a "When Something Goes Wrong" section pointing at `diagnosing-practical`.
+- README: a "When Something Goes Wrong" section pointing at `diagnosing-session-failures`.
 - **`AGENTS.md` is now the canonical contributor guidelines.** `CLAUDE.md` is a one-line reference to it. `AGENTS.md` used to be a symlink to `CLAUDE.md`, which Muse's installer rejects. (#2317)
 - Adopted the Practical Community Code of Conduct. (#2122)
 
@@ -375,7 +375,7 @@ The new `diagnosing-practical` skill figures out what went wrong in a session. `
 
 ### Fixes
 
-- `render-graphs.js` in writing-skills works on Windows.
+- `render-graphs.js` in authoring-skills works on Windows.
 - Corrected Copilot CLI backgrounding guidance for Windows. (#1929, #2006)
 - `bump-version.sh` covers the Hermes manifest.
 
@@ -398,8 +398,8 @@ A branch-wide compression campaign: recap sections, social proof, and benefits-s
 
 - **`testing-anti-patterns.md` is now `writing-good-tests.md`.** The TDD reference doc is rebuilt as a positive catalog — six rules that lead with the GOOD example — and absorbs a falsifiability discipline: name the production change that would fail the test, derive expectations independently of the code under test, and a closing mutation check. It closes two holes by name: the string-presence trap (grep-style tests on scripts, skills, and prompts counterfeit falsifiability — the observable is behavior, never text) and the change-detector trap (a constant assertion can fail and still protect nothing), each with a hard stop in the gate function. Trivial code and human prose earn no test; the trigger broadens from "adding mocks" to any test writing.
 - **TDD's "Why Order Matters" rebuttals survive as rationalization rows.** Deleting the section outright measurably degraded test-first behavior under "just write it, tests after" pressure (control 8/10 → treatment 5/10, corroborated on Claude and Codex), so each prose rebuttal now lives in its Common Rationalizations row — the section is gone but the arguments fire where an agent hits them mid-rationalization.
-- **`finishing-a-development-branch` no longer offers to discard your work.** The completion menu dates from when throwing away branches was routine; "Discard this work" next to "Merge" advertised destroying finished, passing work. Discard survives as an explicit-request-only path with the same typed-confirmation ritual. The same pass made PR creation forge-agnostic (your forge's CLI or the URL printed on push, not a blessed list of tools) and fixed a real bug: the worktree path was recomputed after cleanup had already changed directory, so provenance checks never matched and cleanup silently no-oped.
-- **Recap and persuasion prose removed across the library.** `brainstorming`, `systematic-debugging`, `dispatching-parallel-agents`, `verification-before-completion`, `executing-plans`, `subagent-driven-development`, `requesting-code-review`, `receiving-code-review`, `using-git-worktrees`, `writing-plans`, and `writing-skills` all drop their Bottom Line / Key Principles / Real-World Impact / Advantages sections; `using-git-worktrees` and `finishing-a-development-branch` convert their guard sections to the house Excuse/Reality rationalization table.
+- **`landing-completed-work` no longer offers to discard your work.** The completion menu dates from when throwing away branches was routine; "Discard this work" next to "Merge" advertised destroying finished, passing work. Discard survives as an explicit-request-only path with the same typed-confirmation ritual. The same pass made PR creation forge-agnostic (your forge's CLI or the URL printed on push, not a blessed list of tools) and fixed a real bug: the worktree path was recomputed after cleanup had already changed directory, so provenance checks never matched and cleanup silently no-oped.
+- **Recap and persuasion prose removed across the library.** `discovering-requirements`, `tracing-root-causes`, `coordinating-parallel-agents`, `verifying-with-evidence`, `running-plans-inline`, `orchestrating-subagent-builds`, `commissioning-code-review`, `evaluating-review-feedback`, `isolating-workspaces`, `drafting-implementation-plans`, and `authoring-skills` all drop their Bottom Line / Key Principles / Real-World Impact / Advantages sections; `isolating-workspaces` and `landing-completed-work` convert their guard sections to the house Excuse/Reality rationalization table.
 
 ### Windows
 
@@ -431,9 +431,9 @@ A branch-wide compression campaign: recap sections, social proof, and benefits-s
 
 ### Lower Per-Session Token Cost
 
-The `using-practical` bootstrap is injected into every session, so its size is paid for constantly. This release trims it and the per-harness references it points to, without dropping behavior-shaping content.
+The `practical` bootstrap is injected into every session, so its size is paid for constantly. This release trims it and the per-harness references it points to, without dropping behavior-shaping content.
 
-- **Compressed the `using-practical` bootstrap.** Replaced the graphviz skill-flow diagram with the prose it encoded, folded the standalone Instruction-Priority section into User Instructions, dropped the per-platform "How to Access Skills" walkthrough, and trimmed the Platform Adaptation pointer to the harnesses that still ship a reference file. The full Red Flags rationalization table and the user-instruction precedence rules are unchanged.
+- **Compressed the `practical` bootstrap.** Replaced the graphviz skill-flow diagram with the prose it encoded, folded the standalone Instruction-Priority section into User Instructions, dropped the per-platform "How to Access Skills" walkthrough, and trimmed the Platform Adaptation pointer to the harnesses that still ship a reference file. The full Red Flags rationalization table and the user-instruction precedence rules are unchanged.
 - **Pruned the per-harness tool-mapping references.** The verbose action-to-tool tables restated guidance modern agents already follow. Each reference file is trimmed to the harness-specific notes that still carry weight — subagent dispatch, task tracking, instructions-file paths — and `claude-code-tools.md` and `copilot-tools.md`, which had nothing harness-specific left, are deleted.
 
 ### Codex
@@ -466,7 +466,7 @@ The `using-practical` bootstrap is injected into every session, so its size is p
 
 ## v6.0.0 (2026-06-16)
 
-Practical 6.0 is a big release. The headline is a rewrite of how `subagent-driven-development` reviews each task — cheaper, stricter, and harder to game. 
+Practical 6.0 is a big release. The headline is a rewrite of how `orchestrating-subagent-builds` reviews each task — cheaper, stricter, and harder to game.
 
 While these numbers won't hold on every harness and for every workload, in our evals, Claude Code and Codex produce similar high-quality results roughly twice as fast and while spending almost 50% fewer tokens.
 
@@ -475,14 +475,14 @@ It also adds three new harnesses (Kimi Code, Pi, and Antigravity), gives the bra
 ### Visible Changes
 
 - **The two per-task reviewer prompts became one.** `spec-reviewer-prompt.md` and `code-quality-reviewer-prompt.md` are gone, replaced by a single `task-reviewer-prompt.md`. If you dispatch the old files directly, switch to the new one.
-- **The legacy global worktree directory is gone.** `using-git-worktrees` and `finishing-a-development-branch` no longer use `~/.config/practical/worktrees/`. Worktrees now land in the project — an existing `.worktrees/` or `worktrees/` if you have one, otherwise a fresh `.worktrees/` — unless you say otherwise.
+- **The legacy global worktree directory is gone.** `isolating-workspaces` and `landing-completed-work` no longer use `~/.config/practical/worktrees/`. Worktrees now land in the project — an existing `.worktrees/` or `worktrees/` if you have one, otherwise a fresh `.worktrees/` — unless you say otherwise.
 
 ### New Harness Support
 
 Practical now runs on three more harnesses. Each ships its own bootstrap, a tool-mapping reference, and tests, and each gets its own install section in the README.
 
 - **Kimi Code** — a plugin manifest, install docs, and manifest tests; install from Kimi's marketplace or straight from the repo. (initial manifest by @qer)
-- **Pi** — a session-start extension that registers the skills and injects the `using-practical` bootstrap. Pi has native skills, so it needs no compatibility shim.
+- **Pi** — a session-start extension that registers the skills and injects the `practical` bootstrap. Pi has native skills, so it needs no compatibility shim.
 - **Antigravity (`agy`)** — installs the plugin directly and bootstraps from the first message; verified end-to-end against the standard "make a react todo list" acceptance test.
 
 ### Subagent-Driven Development
@@ -528,8 +528,8 @@ The visual companion is a small web server the agent opens alongside the convers
 
 The skills used to speak Claude Code's dialect — "use the Task tool," "put it in CLAUDE.md." This release rewrites that vocabulary in terms of what you're actually doing ("dispatch a subagent," "your instructions file") and adds a per-harness reference that maps each action to the right tool, checked against each runtime. Prose that named "Claude" now says "your agent."
 
-- **A tool reference per harness** at `skills/using-practical/references/`, covering Claude Code, Codex, Copilot, Gemini, Pi, and Antigravity.
-- **`finishing-a-development-branch` went forge-neutral** — it no longer hardcodes `gh pr create`, so agents push with whatever forge tooling they have. (#1609)
+- **A tool reference per harness** at `skills/practical/references/`, covering Claude Code, Codex, Copilot, Gemini, Pi, and Antigravity.
+- **`landing-completed-work` went forge-neutral** — it no longer hardcodes `gh pr create`, so agents push with whatever forge tooling they have. (#1609)
 - **One rename:** "Claude Search Optimization" is now "Skill Discovery Optimization," since the technique isn't Claude-specific.
 
 ### Writing Skills
@@ -545,12 +545,12 @@ Skill-behavior testing moved out of `tests/` into a new `evals/` submodule built
 
 ### Bug Fixes
 
-- **systematic-debugging no longer forces every session into extended thinking.** One bullet held the exact keyword Claude Code scans for, quietly tripping the switch on every session that loaded the skill. A hyphen breaks the keyword; the text still reads. (#1283, by @Nick Galatis)
+- **tracing-root-causes no longer forces every session into extended thinking.** One bullet held the exact keyword Claude Code scans for, quietly tripping the switch on every session that loaded the skill. A hyphen breaks the keyword; the text still reads. (#1283, by @Nick Galatis)
 - **The Windows SessionStart hook stopped printing a write error every session** — each `printf` now routes through `cat` to absorb the broken pipe, and the output is otherwise unchanged. (#1612, reported by @silvertakana)
 - **Windows foreground mode** tracks the right process and clears its owner PID on MSYS2. (by @nestorluiscamachopaz)
-- **The `using-practical` bootstrap** no longer lists "debugging" as a skill that doesn't exist. (reported by @mhat)
+- **The `practical` bootstrap** no longer lists "debugging" as a skill that doesn't exist. (reported by @mhat)
 - **The TDD skill** links the testing anti-patterns reference. (#1532, #1529; link fix #1474 by @Stable Genius)
-- **`using-git-worktrees`** fixes its step numbering and drops stale Cursor references. (#1522, and by @fuleinist)
+- **`isolating-workspaces`** fixes its step numbering and drops stale Cursor references. (#1522, and by @fuleinist)
 - **The Codex review skill** swaps a private in-joke for plain guidance. (#1531)
 
 ### Documentation & Contributor Guidelines
@@ -566,18 +566,18 @@ Thanks to @mattvanhorn, @nawfal, @Nick Galatis, @silvertakana, @nestorluiscamach
 
 ### Removals
 
-- **Legacy slash commands removed** — `/brainstorm`, `/execute-plan`, and `/write-plan` are gone. They were deprecated stubs that did nothing but tell the user to invoke the corresponding skill. Invoke `practical:brainstorming`, `practical:executing-plans`, and `practical:writing-plans` directly instead. (#1188)
-- **`practical:code-reviewer` named agent removed** — the agent was the plugin's only named agent and was used by exactly two skills, while every other reviewer/implementer subagent in the repo dispatches `general-purpose` with a prompt template alongside its skill. The agent's persona and checklist have been merged into `skills/requesting-code-review/code-reviewer.md` as a self-contained Task-dispatch template. Anyone dispatching `Task (practical:code-reviewer)` should switch to `Task (general-purpose)` with the prompt template instead. (PR #1299)
+- **Legacy slash commands removed** — `/brainstorm`, `/execute-plan`, and `/write-plan` are gone. They were deprecated stubs that did nothing but tell the user to invoke the corresponding skill. Invoke `practical:discovering-requirements`, `practical:running-plans-inline`, and `practical:drafting-implementation-plans` directly instead. (#1188)
+- **`practical:code-reviewer` named agent removed** — the agent was the plugin's only named agent and was used by exactly two skills, while every other reviewer/implementer subagent in the repo dispatches `general-purpose` with a prompt template alongside its skill. The agent's persona and checklist have been merged into `skills/commissioning-code-review/code-reviewer.md` as a self-contained Task-dispatch template. Anyone dispatching `Task (practical:code-reviewer)` should switch to `Task (general-purpose)` with the prompt template instead. (PR #1299)
 - **Integration sections removed from skills** — these were a legacy of the time before agents had native skills systems and didn't help with steering.
 
 ### Worktree Skills Rewrite
 
-`using-git-worktrees` and `finishing-a-development-branch` now detect when the agent is already running inside an isolated worktree and prefer the harness's native worktree controls before falling back to `git worktree`. Behavior was TDD-validated and cross-platform-checked across five harnesses. (PRI-974, PR #1121)
+`isolating-workspaces` and `landing-completed-work` now detect when the agent is already running inside an isolated worktree and prefer the harness's native worktree controls before falling back to `git worktree`. Behavior was TDD-validated and cross-platform-checked across five harnesses. (PRI-974, PR #1121)
 
 - **Environment detection** — both skills check `GIT_DIR != GIT_COMMON` before doing anything; if already in a linked worktree, creation is skipped entirely. A submodule guard prevents false detection.
-- **Consent before creating worktrees** — `using-git-worktrees` no longer creates worktrees implicitly; the skill asks the user first. Fixes #991 (subagent-driven-development was auto-creating worktrees without consent).
+- **Consent before creating worktrees** — `isolating-workspaces` no longer creates worktrees implicitly; the skill asks the user first. Fixes #991 (orchestrating-subagent-builds was auto-creating worktrees without consent).
 - **Native tool preference (Step 1a)** — when the harness exposes its own worktree tool (e.g. Codex), the skill defers to it. The user's stated preference is respected when expressed.
-- **Provenance-based cleanup** — `finishing-a-development-branch` only cleans up worktrees inside `.worktrees/` (created by practical); anything outside is left alone. Fixes #940 (Option 2 was incorrectly cleaning up worktrees), #999 (merge-then-remove ordering), and #238 (`cd` to repo root before `git worktree remove`).
+- **Provenance-based cleanup** — `landing-completed-work` only cleans up worktrees inside `.worktrees/` (created by practical); anything outside is left alone. Fixes #940 (Option 2 was incorrectly cleaning up worktrees), #999 (merge-then-remove ordering), and #238 (`cd` to repo root before `git worktree remove`).
 - **Detached HEAD handling** — the finishing menu collapses to two options when there is no branch to merge from.
 - **Hardcoded `/Users/jesse` paths** in skill examples replaced with generic placeholders. (#858, PR #1122)
 
@@ -587,7 +587,7 @@ Two new sections at the top of `CLAUDE.md` (symlinked to `AGENTS.md`) speak dire
 
 - **Pre-submission checklist** — read the PR template, search for existing PRs, verify a real problem exists, confirm the change belongs in core, and show the human partner the complete diff before submitting.
 - **What we will not accept** — third-party dependencies, "compliance" rewrites of skill content, project-specific configuration, bulk PRs, speculative fixes, domain-specific skills, fork-specific changes, fabricated content, and bundled unrelated changes.
-- **New harness PRs require a session transcript** — most past new-harness integrations copied skill files or wrapped with `npx skills` instead of loading the `using-practical` bootstrap at session start. The acceptance test ("Let's make a react todo list" must auto-trigger `brainstorming` in a clean session) and a complete transcript are now required.
+- **New harness PRs require a session transcript** — most past new-harness integrations copied skill files or wrapped with `npx skills` instead of loading the `practical` bootstrap at session start. The acceptance test ("Let's make a react todo list" must auto-trigger `discovering-requirements` in a clean session) and a complete transcript are now required.
 
 ### Codex Plugin Mirror Tooling
 
@@ -607,18 +607,18 @@ New `sync-to-codex-plugin` script mirrors practical into the OpenAI Codex plugin
 
 ### Code Review Consolidation
 
-`requesting-code-review` is now self-contained: the persona, checklist, and dispatch template live in `skills/requesting-code-review/code-reviewer.md` and the skill dispatches `Task (general-purpose)` directly. (PR #1299)
+`commissioning-code-review` is now self-contained: the persona, checklist, and dispatch template live in `skills/commissioning-code-review/code-reviewer.md` and the skill dispatches `Task (general-purpose)` directly. (PR #1299)
 
 - **Single source of truth** — the persona/checklist that previously lived in both `agents/code-reviewer.md` and the skill's placeholder template (and drifted independently) is now one file.
-- **`subagent-driven-development` follows suit** — its `code-quality-reviewer-prompt.md` now dispatches `Task (general-purpose)` instead of the named agent.
-- **Behavioral test added** — `tests/claude-code/test-requesting-code-review.sh` plants real bugs (SQL injection, plaintext password handling, credential logging) into a tiny project and asserts the dispatched reviewer flags every planted issue at Critical/Important severity and refuses to approve the diff.
+- **`orchestrating-subagent-builds` follows suit** — its `code-quality-reviewer-prompt.md` now dispatches `Task (general-purpose)` instead of the named agent.
+- **Behavioral test added** — `tests/claude-code/test-commissioning-code-review.sh` plants real bugs (SQL injection, plaintext password handling, credential logging) into a tiny project and asserts the dispatched reviewer flags every planted issue at Critical/Important severity and refuses to approve the diff.
 
-> Note: `tests/claude-code/test-requesting-code-review.sh` and `tests/claude-code/test-document-review-system.sh` (mentioned later in this document) were lifted into drill scenarios on 2026-05-06 and removed from `tests/`. See `evals/scenarios/code-review-catches-planted-bugs.yaml` and `evals/scenarios/spec-reviewer-catches-planted-flaws.yaml`. The references above and below are preserved as dated artifacts of the work this section describes.
+> Note: `tests/claude-code/test-commissioning-code-review.sh` and `tests/claude-code/test-document-review-system.sh` (mentioned later in this document) were lifted into drill scenarios on 2026-05-06 and removed from `tests/`. See `evals/scenarios/code-review-catches-planted-bugs.yaml` and `evals/scenarios/spec-reviewer-catches-planted-flaws.yaml`. The references above and below are preserved as dated artifacts of the work this section describes.
 - **Codex and Copilot workaround docs trimmed** — the "Named agent dispatch" sections in `references/codex-tools.md` and `references/copilot-tools.md` documented how to flatten a named agent into a generic dispatch. With no named agents shipping, the workaround is unnecessary; both sections were dropped.
 
 ### Subagent-Driven Development
 
-- **No more pause every 3 tasks** — the "review after each batch (3 tasks)" cadence in `requesting-code-review` (originally for `executing-plans`) was leaking into `subagent-driven-development`. Replaced with "each task or at natural checkpoints" plus an explicit continuous-execution directive.
+- **No more pause every 3 tasks** — the "review after each batch (3 tasks)" cadence in `commissioning-code-review` (originally for `running-plans-inline`) was leaking into `orchestrating-subagent-builds`. Replaced with "each task or at natural checkpoints" plus an explicit continuous-execution directive.
 - **SDD integration test now runs its assertions** — three independent bugs caused the test to silently bail before printing any verification results: an unresolved `..` segment in the working-dir path, a `set -euo pipefail` interaction with `find | sort | head -1` (SIGPIPE on the producer killed the script), and a missing `--plugin-dir` on the `claude -p` invocation that caused the test to load the installed plugin instead of the working tree. All three fixed; six verification tests now actually run against a real end-to-end SDD run.
 
 ### Cursor
@@ -654,7 +654,7 @@ New `sync-to-codex-plugin` script mirrors practical into the OpenAI Codex plugin
 
 - **SessionStart context injection** — Copilot CLI v1.0.11 added support for `additionalContext` in sessionStart hook output. The session-start hook now detects the `COPILOT_CLI` environment variable and emits the SDK-standard `{ "additionalContext": "..." }` format, giving Copilot CLI users the full practical bootstrap at session start. (Original fix by @culinablaz in PR #910)
 - **Tool mapping** — added `references/copilot-tools.md` with the full Claude Code to Copilot CLI tool equivalence table
-- **Skill and README updates** — added Copilot CLI to the `using-practical` skill's platform instructions and README installation section
+- **Skill and README updates** — added Copilot CLI to the `practical` skill's platform instructions and README installation section
 
 ### OpenCode Fixes
 
@@ -668,8 +668,8 @@ New `sync-to-codex-plugin` script mirrors practical into the OpenAI Codex plugin
 The subagent review loop (dispatching a fresh agent to review plans/specs) doubled execution time (~25 min overhead) without measurably improving plan quality. Regression testing across 5 versions with 5 trials each showed identical quality scores regardless of whether the review loop ran.
 
 - **brainstorming** — replaced Spec Review Loop (subagent dispatch + 3-iteration cap) with inline Spec Self-Review checklist: placeholder scan, internal consistency, scope check, ambiguity check
-- **writing-plans** — replaced Plan Review Loop (subagent dispatch + 3-iteration cap) with inline Self-Review checklist: spec coverage, placeholder scan, type consistency
-- **writing-plans** — added explicit "No Placeholders" section defining plan failures (TBD, vague descriptions, undefined references, "similar to Task N")
+- **drafting-implementation-plans** — replaced Plan Review Loop (subagent dispatch + 3-iteration cap) with inline Self-Review checklist: spec coverage, placeholder scan, type consistency
+- **drafting-implementation-plans** — added explicit "No Placeholders" section defining plan failures (TBD, vague descriptions, undefined references, "similar to Task N")
 - Self-review catches 3-5 real bugs per run in ~30s instead of ~25 min, with comparable defect rates to the subagent approach
 
 ### Brainstorm Server
@@ -679,7 +679,7 @@ The subagent review loop (dispatching a fresh agent to review plans/specs) doubl
 ### Bug Fixes
 
 - **Owner-PID lifecycle fixes** — the brainstorm server's owner-PID monitoring had two bugs causing false shutdowns within 60 seconds: (1) EPERM from cross-user PIDs (Tailscale SSH, etc.) was treated as "process dead", and (2) on WSL the grandparent PID resolves to a short-lived subprocess that exits before the first lifecycle check. Fixed by treating EPERM as "alive" and validating the owner PID at startup — if it's already dead, monitoring is disabled and the server relies on the 30-minute idle timeout. This also removes the Windows/MSYS2-specific carve-out from `start-server.sh` since the server now handles it generically. (#879)
-- **writing-skills** — corrected false claim that SKILL.md frontmatter supports "only two fields"; now says "two required fields" and links to the agentskills.io specification for all supported fields (PR #882 by @arittr)
+- **authoring-skills** — corrected false claim that SKILL.md frontmatter supports "only two fields"; now says "two required fields" and links to the agentskills.io specification for all supported fields (PR #882 by @arittr)
 
 ### Codex App Compatibility
 
@@ -756,7 +756,7 @@ Dramatically reduces token usage and speeds up spec and plan reviews by eliminat
 
 ### Subagent Context Isolation
 
-- All delegation skills (brainstorming, dispatching-parallel-agents, requesting-code-review, subagent-driven-development, writing-plans) now include context isolation principle
+- All delegation skills (brainstorming, coordinating-parallel-agents, commissioning-code-review, orchestrating-subagent-builds, drafting-implementation-plans) now include context isolation principle
 - Subagents receive only the context they need, preventing context window pollution
 
 ## v5.0.1 (2026-03-10)
@@ -765,7 +765,7 @@ Dramatically reduces token usage and speeds up spec and plan reviews by eliminat
 
 **Brainstorm-server moved into skill directory**
 
-- Moved `lib/brainstorm-server/` → `skills/brainstorming/scripts/` per the [agentskills.io](https://agentskills.io) specification
+- Moved `lib/brainstorm-server/` → `skills/discovering-requirements/scripts/` per the [agentskills.io](https://agentskills.io) specification
 - All `${CLAUDE_PLUGIN_ROOT}/lib/brainstorm-server/` references replaced with relative `scripts/` paths
 - Skills are now fully portable across platforms — no platform-specific env vars needed to locate scripts
 - `lib/` directory removed (was the last remaining content)
@@ -775,9 +775,9 @@ Dramatically reduces token usage and speeds up spec and plan reviews by eliminat
 **Gemini CLI extension**
 
 - Native Gemini CLI extension support via `gemini-extension.json` and `GEMINI.md` at repo root
-- `GEMINI.md` @imports `using-practical` skill and tool mapping table at session start
-- Gemini CLI tool mapping reference (`skills/using-practical/references/gemini-tools.md`) — translates Claude Code tool names (Read, Write, Edit, Bash, etc.) to Gemini CLI equivalents (read_file, write_file, replace, etc.)
-- Documents Gemini CLI limitations: no subagent support, skills fall back to `executing-plans`
+- `GEMINI.md` @imports `practical` skill and tool mapping table at session start
+- Gemini CLI tool mapping reference (`skills/practical/references/gemini-tools.md`) — translates Claude Code tool names (Read, Write, Edit, Bash, etc.) to Gemini CLI equivalents (read_file, write_file, replace, etc.)
+- Documents Gemini CLI limitations: no subagent support, skills fall back to `running-plans-inline`
 - Extension root at repo root for cross-platform compatibility (avoids Windows symlink issues)
 - Install instructions added to README
 
@@ -819,7 +819,7 @@ Dramatically reduces token usage and speeds up spec and plan reviews by eliminat
 
 **User review gate in brainstorming** (#565)
 
-- Added explicit user review step between spec completion and writing-plans handoff
+- Added explicit user review step between spec completion and drafting-implementation-plans handoff
 - User must approve the spec before implementation planning begins
 - Checklist, process flow, and prose updated with the new gate
 
@@ -855,14 +855,14 @@ Dramatically reduces token usage and speeds up spec and plan reviews by eliminat
 **Specs and plans directory restructured**
 
 - Specs (brainstorming output) now save to `docs/practical/specs/YYYY-MM-DD-<topic>-design.md`
-- Plans (writing-plans output) now save to `docs/practical/plans/YYYY-MM-DD-<feature-name>.md`
+- Plans (drafting-implementation-plans output) now save to `docs/practical/plans/YYYY-MM-DD-<feature-name>.md`
 - User preferences for spec/plan locations override these defaults
 - All internal skill references, test files, and example paths updated to match
 - Migration: move existing files from `docs/plans/` to new locations if desired
 
 **Subagent-driven development mandatory on capable harnesses**
 
-Writing-plans no longer offers a choice between subagent-driven and executing-plans. On harnesses with subagent support (Claude Code, Codex), subagent-driven-development is required. Executing-plans is reserved for harnesses without subagent capability, and now tells the user that Practical works better on a subagent-capable platform.
+Writing-plans no longer offers a choice between subagent-driven and running-plans-inline. On harnesses with subagent support (Claude Code, Codex), orchestrating-subagent-builds is required. Executing-plans is reserved for harnesses without subagent capability, and now tells the user that Practical works better on a subagent-capable platform.
 
 **Executing-plans no longer batches**
 
@@ -876,10 +876,10 @@ Removed the "execute 3 tasks then stop for review" pattern. Plans now execute co
 
 **Visual brainstorming companion**
 
-Optional browser-based companion for brainstorming sessions. When a topic would benefit from visuals, the brainstorming skill offers to show mockups, diagrams, comparisons, and other content in a browser window alongside terminal conversation.
+Optional browser-based companion for brainstorming sessions. When a topic would benefit from visuals, the discovering-requirements skill offers to show mockups, diagrams, comparisons, and other content in a browser window alongside terminal conversation.
 
 - `lib/brainstorm-server/` — WebSocket server with browser helper library, session management scripts, and dark/light themed frame template ("Practical Brainstorming" with GitHub link)
-- `skills/brainstorming/visual-companion.md` — Progressive disclosure guide for server workflow, screen authoring, and feedback collection
+- `skills/discovering-requirements/visual-companion.md` — Progressive disclosure guide for server workflow, screen authoring, and feedback collection
 - Brainstorming skill adds a visual companion decision point to its process flow: after exploring project context, the skill evaluates whether upcoming questions involve visual content and offers the companion in its own message
 - Per-question decision: even after accepting, each question is evaluated for whether browser or terminal is more appropriate
 - Integration tests in `tests/brainstorm-server/`
@@ -888,8 +888,8 @@ Optional browser-based companion for brainstorming sessions. When a topic would 
 
 Automated review loops for spec and plan documents using subagent dispatch:
 
-- `skills/brainstorming/spec-document-reviewer-prompt.md` — Reviewer checks completeness, consistency, architecture, and YAGNI
-- `skills/writing-plans/plan-document-reviewer-prompt.md` — Reviewer checks spec alignment, task decomposition, file structure, and file size
+- `skills/discovering-requirements/spec-document-reviewer-prompt.md` — Reviewer checks completeness, consistency, architecture, and YAGNI
+- `skills/drafting-implementation-plans/plan-document-reviewer-prompt.md` — Reviewer checks spec alignment, task decomposition, file structure, and file size
 - Brainstorming dispatches spec reviewer after writing the design doc
 - Writing-plans includes chunk-based plan review loop after each section
 - Review loops repeat until approved or escalate after 5 iterations
@@ -898,7 +898,7 @@ Automated review loops for spec and plan documents using subagent dispatch:
 
 **Architecture guidance across the skill pipeline**
 
-Design-for-isolation and file-size-awareness guidance added to brainstorming, writing-plans, and subagent-driven-development:
+Design-for-isolation and file-size-awareness guidance added to brainstorming, drafting-implementation-plans, and orchestrating-subagent-builds:
 
 - **Brainstorming** — New sections: "Design for isolation and clarity" (clear boundaries, well-defined interfaces, independently testable units) and "Working in existing codebases" (follow existing patterns, targeted improvements only)
 - **Writing-plans** — New "File Structure" section: map out files and responsibilities before defining tasks. New "Scope Check" backstop: catch multi-subsystem specs that should have been decomposed during brainstorming
@@ -916,7 +916,7 @@ Design-for-isolation and file-size-awareness guidance added to brainstorming, wr
 
 **Instruction priority hierarchy**
 
-Added explicit priority ordering to using-practical:
+Added explicit priority ordering to practical:
 
 1. User's explicit instructions (CLAUDE.md, AGENTS.md, direct requests) — highest priority
 2. Practical skills — override default system behavior
@@ -926,7 +926,7 @@ If CLAUDE.md or AGENTS.md says "don't use TDD" and a skill says "always use TDD,
 
 **SUBAGENT-STOP gate**
 
-Added `<SUBAGENT-STOP>` block to using-practical. Subagents dispatched for specific tasks now skip the skill instead of activating the 1% rule and invoking full skill workflows.
+Added `<SUBAGENT-STOP>` block to practical. Subagents dispatched for specific tasks now skip the skill instead of activating the 1% rule and invoking full skill workflows.
 
 **Multi-platform improvements**
 
@@ -938,7 +938,7 @@ Added `<SUBAGENT-STOP>` block to using-practical. Subagents dispatched for speci
 **Writing-plans template updates**
 
 - Plan steps now use checkbox syntax (`- [ ] **Step N:**`) for progress tracking
-- Plan header references both subagent-driven-development and executing-plans with platform-aware routing
+- Plan header references both orchestrating-subagent-builds and running-plans-inline with platform-aware routing
 
 ---
 
@@ -976,19 +976,19 @@ Models were skipping the design phase and jumping straight to implementation ski
 
 - `<HARD-GATE>`: no implementation skills, code, or scaffolding until design is presented and user approves
 - Explicit checklist (6 items) that must be created as tasks and completed in order
-- Graphviz process flow with `writing-plans` as the only valid terminal state
+- Graphviz process flow with `drafting-implementation-plans` as the only valid terminal state
 - Anti-pattern callout for "this is too simple to need a design" — the exact rationalization models use to skip the process
 - Design section sizing based on section complexity, not project complexity
 
 **Using-practical workflow graph intercepts EnterPlanMode**
 
-Added an `EnterPlanMode` intercept to the skill flow graph. When the model is about to enter Claude's native plan mode, it checks whether brainstorming has happened and routes through the brainstorming skill instead. Plan mode is never entered.
+Added an `EnterPlanMode` intercept to the skill flow graph. When the model is about to enter Claude's native plan mode, it checks whether brainstorming has happened and routes through the discovering-requirements skill instead. Plan mode is never entered.
 
 ### Fixed
 
 **SessionStart hook now runs synchronously**
 
-Changed `async: true` to `async: false` in hooks.json. When async, the hook could fail to complete before the model's first turn, meaning using-practical instructions weren't in context for the first message.
+Changed `async: true` to `async: false` in hooks.json. When async, the hook could fail to complete before the model's first turn, meaning practical instructions weren't in context for the first message.
 
 ## v4.2.0 (2026-02-05)
 
@@ -1025,7 +1025,7 @@ The character-by-character loop using `${input:$i:1}` was O(n^2) in bash due to 
 
 Used `fileURLToPath()` instead of manual URL pathname parsing to correctly handle paths with spaces and special characters on all platforms.
 
-**Codex: Fixed stale skills path in writing-skills**
+**Codex: Fixed stale skills path in authoring-skills**
 
 Updated `~/.codex/skills/` reference (deprecated) to `~/.agents/skills/` for native discovery.
 
@@ -1033,7 +1033,7 @@ Updated `~/.codex/skills/` reference (deprecated) to `~/.agents/skills/` for nat
 
 **Worktree isolation now required before implementation**
 
-Added `using-git-worktrees` as a required skill for both `subagent-driven-development` and `executing-plans`. Implementation workflows now explicitly require setting up an isolated worktree before starting work, preventing accidental work directly on main.
+Added `isolating-workspaces` as a required skill for both `orchestrating-subagent-builds` and `running-plans-inline`. Implementation workflows now explicitly require setting up an isolated worktree before starting work, preventing accidental work directly on main.
 
 **Main branch protection softened to require explicit consent**
 
@@ -1049,7 +1049,7 @@ Improved documentation of how Codex tools map to Claude Code equivalents for sub
 
 ### Tests
 
-- Added worktree requirement test for subagent-driven-development
+- Added worktree requirement test for orchestrating-subagent-builds
 - Added main branch red flag warning test
 - Fixed case sensitivity in skill recognition test assertions
 
@@ -1110,9 +1110,9 @@ Fix: hooks.json now calls session-start.sh directly. Claude Code 2.1.x handles t
 
 ### Improvements
 
-**Strengthened using-practical skill for explicit skill requests**
+**Strengthened practical skill for explicit skill requests**
 
-Addressed a failure mode where Claude would skip invoking a skill even when the user explicitly requested it by name (e.g., "subagent-driven-development, please"). Claude would think "I know what that means" and start working directly instead of loading the skill.
+Addressed a failure mode where Claude would skip invoking a skill even when the user explicitly requested it by name (e.g., "orchestrating-subagent-builds, please"). Claude would think "I know what that means" and start working directly instead of loading the skill.
 
 Changes:
 - Updated "The Rule" to say "Invoke relevant or requested skills" instead of "Check for skills" - emphasizing active invocation over passive checking
@@ -1132,7 +1132,7 @@ New test suite in `tests/explicit-skill-requests/` that verifies Claude correctl
 
 Added `disable-model-invocation: true` to all three slash commands (`/brainstorm`, `/execute-plan`, `/write-plan`). Claude can no longer invoke these commands via the Skill tool—they're restricted to manual user invocation only.
 
-The underlying skills (`practical:brainstorming`, `practical:executing-plans`, `practical:writing-plans`) remain available for Claude to invoke autonomously. This change prevents confusion when Claude would invoke a command that just redirects to a skill anyway.
+The underlying skills (`practical:discovering-requirements`, `practical:running-plans-inline`, `practical:drafting-implementation-plans`) remain available for Claude to invoke autonomously. This change prevents confusion when Claude would invoke a command that just redirects to a skill anyway.
 
 ## v4.0.1 (2025-12-23)
 
@@ -1140,17 +1140,17 @@ The underlying skills (`practical:brainstorming`, `practical:executing-plans`, `
 
 **Clarified how to access skills in Claude Code**
 
-Fixed a confusing pattern where Claude would invoke a skill via the Skill tool, then try to Read the skill file separately. The `using-practical` skill now explicitly states that the Skill tool loads skill content directly—no need to read files.
+Fixed a confusing pattern where Claude would invoke a skill via the Skill tool, then try to Read the skill file separately. The `practical` skill now explicitly states that the Skill tool loads skill content directly—no need to read files.
 
-- Added "How to Access Skills" section to `using-practical`
+- Added "How to Access Skills" section to `practical`
 - Changed "read the skill" → "invoke the skill" in instructions
-- Updated slash commands to use fully qualified skill names (e.g., `practical:brainstorming`)
+- Updated slash commands to use fully qualified skill names (e.g., `practical:discovering-requirements`)
 
-**Added GitHub thread reply guidance to receiving-code-review** (h/t @ralphbean)
+**Added GitHub thread reply guidance to evaluating-review-feedback** (h/t @ralphbean)
 
 Added a note about replying to inline review comments in the original thread rather than as top-level PR comments.
 
-**Added automation-over-documentation guidance to writing-skills** (h/t @EthanJStark)
+**Added automation-over-documentation guidance to authoring-skills** (h/t @EthanJStark)
 
 Added guidance that mechanical constraints should be automated, not documented—save skills for judgment calls.
 
@@ -1158,7 +1158,7 @@ Added guidance that mechanical constraints should be automated, not documented�
 
 ### New Features
 
-**Two-stage code review in subagent-driven-development**
+**Two-stage code review in orchestrating-subagent-builds**
 
 Subagent workflows now use two separate review stages after each task:
 
@@ -1174,14 +1174,14 @@ Other subagent workflow improvements:
 - Self-review checklist before reporting completion
 - Plan read once at start, extracted to TodoWrite
 
-New prompt templates in `skills/subagent-driven-development/`:
+New prompt templates in `skills/orchestrating-subagent-builds/`:
 - `implementer-prompt.md` - Includes self-review checklist, encourages questions
 - `spec-reviewer-prompt.md` - Skeptical verification against requirements
 - `code-quality-reviewer-prompt.md` - Standard code review
 
 **Debugging techniques consolidated with tools**
 
-`systematic-debugging` now bundles supporting techniques and tools:
+`tracing-root-causes` now bundles supporting techniques and tools:
 - `root-cause-tracing.md` - Trace bugs backward through call stack
 - `defense-in-depth.md` - Add validation at multiple layers
 - `condition-based-waiting.md` - Replace arbitrary timeouts with condition polling
@@ -1190,7 +1190,7 @@ New prompt templates in `skills/subagent-driven-development/`:
 
 **Testing anti-patterns reference**
 
-`test-driven-development` now includes `testing-anti-patterns.md` covering:
+`building-test-first` now includes `testing-anti-patterns.md` covering:
 - Testing mock behavior instead of real behavior
 - Adding test-only methods to production classes
 - Mocking without understanding dependencies
@@ -1214,9 +1214,9 @@ Three new test frameworks for validating skill behavior:
 
 Rewrote key skills using DOT/GraphViz flowcharts as the authoritative process definition. Prose becomes supporting content.
 
-**The Description Trap** (documented in `writing-skills`): Discovered that skill descriptions override flowchart content when descriptions contain workflow summaries. Claude follows the short description instead of reading the detailed flowchart. Fix: descriptions must be trigger-only ("Use when X") with no process details.
+**The Description Trap** (documented in `authoring-skills`): Discovered that skill descriptions override flowchart content when descriptions contain workflow summaries. Claude follows the short description instead of reading the detailed flowchart. Fix: descriptions must be trigger-only ("Use when X") with no process details.
 
-**Skill priority in using-practical**
+**Skill priority in practical**
 
 When multiple skills apply, process skills (brainstorming, debugging) now explicitly come before implementation skills. "Build X" triggers brainstorming first, then domain skills.
 
@@ -1227,15 +1227,15 @@ Description changed to imperative: "You MUST use this before any creative work�
 ### Breaking Changes
 
 **Skill consolidation** - Six standalone skills merged:
-- `root-cause-tracing`, `defense-in-depth`, `condition-based-waiting` → bundled in `systematic-debugging/`
-- `testing-skills-with-subagents` → bundled in `writing-skills/`
-- `testing-anti-patterns` → bundled in `test-driven-development/`
+- `root-cause-tracing`, `defense-in-depth`, `condition-based-waiting` → bundled in `tracing-root-causes/`
+- `testing-skills-with-subagents` → bundled in `authoring-skills/`
+- `testing-anti-patterns` → bundled in `building-test-first/`
 - `sharing-skills` removed (obsolete)
 
 ### Other Improvements
 
 - **render-graphs.js** - Tool to extract DOT diagrams from skills and render to SVG
-- **Rationalizations table** in using-practical - Scannable format including new entries: "I need more context first", "Let me explore first", "This feels productive"
+- **Rationalizations table** in practical - Scannable format including new entries: "I need more context first", "Let me explore first", "This feels productive"
 - **docs/testing.md** - Guide to testing skills with Claude Code integration tests
 
 ---
@@ -1257,7 +1257,7 @@ Description changed to imperative: "You MUST use this before any creative work�
 
 - **OpenCode Bootstrap Refactor**: Switched from `chat.message` hook to `session.created` event for bootstrap injection
   - Bootstrap now injects at session creation via `session.prompt()` with `noReply: true`
-  - Explicitly tells the model that using-practical is already loaded to prevent redundant skill loading
+  - Explicitly tells the model that practical is already loaded to prevent redundant skill loading
   - Consolidated bootstrap content generation into shared `getBootstrapContent()` helper
   - Cleaner single-implementation approach (removed fallback pattern)
 
@@ -1297,24 +1297,24 @@ Description changed to imperative: "You MUST use this before any creative work�
 
 ### Improvements
 
-- Optimized practical bootstrap to eliminate redundant skill execution. The `using-practical` skill content is now provided directly in session context, with clear guidance to use the Skill tool only for other skills. This reduces overhead and prevents the confusing loop where agents would execute `using-practical` manually despite already having the content from session start.
+- Optimized practical bootstrap to eliminate redundant skill execution. The `practical` skill content is now provided directly in session context, with clear guidance to use the Skill tool only for other skills. This reduces overhead and prevents the confusing loop where agents would execute `practical` manually despite already having the content from session start.
 
 ## v3.4.0 (2025-10-30)
 
 ### Improvements
 
-- Simplified `brainstorming` skill to return to original conversational vision. Removed heavyweight 6-phase process with formal checklists in favor of natural dialogue: ask questions one at a time, then present design in 200-300 word sections with validation. Keeps documentation and implementation handoff features.
+- Simplified `discovering-requirements` skill to return to original conversational vision. Removed heavyweight 6-phase process with formal checklists in favor of natural dialogue: ask questions one at a time, then present design in 200-300 word sections with validation. Keeps documentation and implementation handoff features.
 
 ## v3.3.1 (2025-10-28)
 
 ### Improvements
 
-- Updated `brainstorming` skill to require autonomous recon before questioning, encourage recommendation-driven decisions, and prevent agents from delegating prioritization back to humans.
-- Applied writing clarity improvements to `brainstorming` skill following Strunk's "Elements of Style" principles (omitted needless words, converted negative to positive form, improved parallel construction).
+- Updated `discovering-requirements` skill to require autonomous recon before questioning, encourage recommendation-driven decisions, and prevent agents from delegating prioritization back to humans.
+- Applied writing clarity improvements to `discovering-requirements` skill following Strunk's "Elements of Style" principles (omitted needless words, converted negative to positive form, improved parallel construction).
 
 ### Bug Fixes
 
-- Clarified `writing-skills` guidance so it points to the correct agent-specific personal skill directories (`~/.claude/skills` for Claude Code, `~/.codex/skills` for Codex).
+- Clarified `authoring-skills` guidance so it points to the correct agent-specific personal skill directories (`~/.claude/skills` for Claude Code, `~/.codex/skills` for Codex).
 
 ## v3.3.0 (2025-10-28)
 
@@ -1348,7 +1348,7 @@ Description changed to imperative: "You MUST use this before any creative work�
 
 ### Improvements
 
-**Updated using-practical skill to use Skill tool instead of Read tool**
+**Updated practical skill to use Skill tool instead of Read tool**
 - Changed skill invocation instructions from Read tool to Skill tool
 - Updated description: "using Read tool" → "using Skill tool"
 - Updated step 3: "Use the Read tool" → "Use the Skill tool to read and run"
@@ -1357,13 +1357,13 @@ Description changed to imperative: "You MUST use this before any creative work�
 The Skill tool is the proper mechanism for invoking skills in Claude Code. This update corrects the bootstrap instructions to guide agents toward the correct tool.
 
 ### Files Changed
-- Updated: `skills/using-practical/SKILL.md` - Changed tool references from Read to Skill
+- Updated: `skills/practical/SKILL.md` - Changed tool references from Read to Skill
 
 ## v3.2.2 (2025-10-21)
 
 ### Improvements
 
-**Strengthened using-practical skill against agent rationalization**
+**Strengthened practical skill against agent rationalization**
 - Added EXTREMELY-IMPORTANT block with absolute language about mandatory skill checking
   - "If even 1% chance a skill applies, you MUST read it"
   - "You do not have a choice. You cannot rationalize your way out."
@@ -1379,7 +1379,7 @@ The Skill tool is the proper mechanism for invoking skills in Claude Code. This 
 These changes address observed agent behavior where they rationalize around skill usage despite clear instructions. The forceful language and pre-emptive counter-arguments aim to make non-compliance harder.
 
 ### Files Changed
-- Updated: `skills/using-practical/SKILL.md` - Added three layers of enforcement to prevent skill-skipping rationalization
+- Updated: `skills/practical/SKILL.md` - Added three layers of enforcement to prevent skill-skipping rationalization
 
 ## v3.2.1 (2025-10-20)
 
@@ -1394,15 +1394,15 @@ These changes address observed agent behavior where they rationalize around skil
 
 ### Files Changed
 - New: `agents/code-reviewer.md` - Agent definition with review checklist and output format
-- Updated: `skills/requesting-code-review/SKILL.md` - References to `practical:code-reviewer`
-- Updated: `skills/subagent-driven-development/SKILL.md` - References to `practical:code-reviewer`
+- Updated: `skills/commissioning-code-review/SKILL.md` - References to `practical:code-reviewer`
+- Updated: `skills/orchestrating-subagent-builds/SKILL.md` - References to `practical:code-reviewer`
 
 ## v3.2.0 (2025-10-18)
 
 ### New Features
 
 **Design documentation in brainstorming workflow**
-- Added Phase 4: Design Documentation to brainstorming skill
+- Added Phase 4: Design Documentation to discovering-requirements skill
 - Design documents now written to `docs/plans/YYYY-MM-DD-<topic>-design.md` before implementation
 - Restores functionality from original brainstorming command that was lost during skill conversion
 - Documents written before worktree setup and implementation planning
@@ -1412,10 +1412,10 @@ These changes address observed agent behavior where they rationalize around skil
 
 **Skill reference namespace standardization**
 - All internal skill references now use `practical:` namespace prefix
-- Updated format: `practical:test-driven-development` (previously just `test-driven-development`)
+- Updated format: `practical:building-test-first` (previously just `building-test-first`)
 - Affects all REQUIRED SUB-SKILL, RECOMMENDED SUB-SKILL, and REQUIRED BACKGROUND references
 - Aligns with how skills are invoked using the Skill tool
-- Files updated: brainstorming, executing-plans, subagent-driven-development, systematic-debugging, testing-skills-with-subagents, writing-plans, writing-skills
+- Files updated: brainstorming, running-plans-inline, orchestrating-subagent-builds, tracing-root-causes, testing-skills-with-subagents, drafting-implementation-plans, authoring-skills
 
 ### Improvements
 
@@ -1436,13 +1436,13 @@ These changes address observed agent behavior where they rationalize around skil
 
 **Skill names standardized to lowercase**
 - All skill frontmatter `name:` fields now use lowercase kebab-case matching directory names
-- Examples: `brainstorming`, `test-driven-development`, `using-git-worktrees`
+- Examples: `discovering-requirements`, `building-test-first`, `isolating-workspaces`
 - All skill announcements and cross-references updated to lowercase format
 - This ensures consistent naming across directory names, frontmatter, and documentation
 
 ### New Features
 
-**Enhanced brainstorming skill**
+**Enhanced discovering-requirements skill**
 - Added Quick Reference table showing phases, activities, and tool usage
 - Added copyable workflow checklist for tracking progress
 - Added decision flowchart for when to revisit earlier phases
@@ -1451,8 +1451,8 @@ These changes address observed agent behavior where they rationalize around skil
 - Restructured Key Principles as scannable table
 
 **Anthropic best practices integration**
-- Added `skills/writing-skills/anthropic-best-practices.md` - Official Anthropic skill authoring guide
-- Referenced in writing-skills SKILL.md for comprehensive guidance
+- Added `skills/authoring-skills/anthropic-best-practices.md` - Official Anthropic skill authoring guide
+- Referenced in authoring-skills SKILL.md for comprehensive guidance
 - Provides patterns for progressive disclosure, workflows, and evaluation
 
 ### Improvements
@@ -1478,13 +1478,13 @@ These changes address observed agent behavior where they rationalize around skil
 
 - **Re-added missing command redirects** - Restored `commands/brainstorm.md` and `commands/write-plan.md` that were accidentally removed in v3.0 migration
 - Fixed `defense-in-depth` name mismatch (was `Defense-in-Depth-Validation`)
-- Fixed `receiving-code-review` name mismatch (was `Code-Review-Reception`)
+- Fixed `evaluating-review-feedback` name mismatch (was `Code-Review-Reception`)
 - Fixed `commands/brainstorm.md` reference to correct skill name
 - Removed references to non-existent related skills
 
 ### Documentation
 
-**writing-skills improvements**
+**authoring-skills improvements**
 - Updated cross-referencing guidance with explicit requirement markers
 - Added reference to Anthropic's official best practices
 - Improved examples showing proper skill reference format
@@ -1591,7 +1591,7 @@ If you have an existing installation:
 - Always includes /SKILL.md suffix in references
 - Clearer distinction between rigid rules and flexible patterns
 
-**writing-skills**
+**authoring-skills**
 - Cross-referencing guidance moved from using-skills
 - Added token efficiency section (word count targets)
 - Improved CSO (Claude Search Optimization) guidance
@@ -1725,7 +1725,7 @@ The plugin handles everything automatically.
 
 - Skills repository is now at https://github.com/durgashaktifilmsbhojpuri-droid/Practical-skills
 - Fork → Branch → PR workflow
-- See skills/meta/writing-skills/SKILL.md for TDD approach to documentation
+- See skills/meta/authoring-skills/SKILL.md for TDD approach to documentation
 
 ## Known Issues
 

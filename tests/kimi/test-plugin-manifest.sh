@@ -29,7 +29,7 @@ assert_equal(manifest.get("name"), "practical", "plugin name")
 assert_equal(manifest.get("skills"), "./skills/", "skills path")
 assert_equal(
     manifest.get("sessionStart", {}).get("skill"),
-    "using-practical",
+    "practical",
     "sessionStart.skill",
 )
 

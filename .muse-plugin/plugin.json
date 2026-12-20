@@ -11,64 +11,64 @@
   "capabilities": {
     "skills": [
       {
-        "id": "brainstorming",
-        "path": "skills/brainstorming/SKILL.md"
+        "id": "discovering-requirements",
+        "path": "skills/discovering-requirements/SKILL.md"
       },
       {
-        "id": "diagnosing-practical",
-        "path": "skills/diagnosing-practical/SKILL.md"
+        "id": "diagnosing-session-failures",
+        "path": "skills/diagnosing-session-failures/SKILL.md"
       },
       {
-        "id": "dispatching-parallel-agents",
-        "path": "skills/dispatching-parallel-agents/SKILL.md"
+        "id": "coordinating-parallel-agents",
+        "path": "skills/coordinating-parallel-agents/SKILL.md"
       },
       {
-        "id": "executing-plans",
-        "path": "skills/executing-plans/SKILL.md"
+        "id": "running-plans-inline",
+        "path": "skills/running-plans-inline/SKILL.md"
       },
       {
-        "id": "finishing-a-development-branch",
-        "path": "skills/finishing-a-development-branch/SKILL.md"
+        "id": "landing-completed-work",
+        "path": "skills/landing-completed-work/SKILL.md"
       },
       {
-        "id": "receiving-code-review",
-        "path": "skills/receiving-code-review/SKILL.md"
+        "id": "evaluating-review-feedback",
+        "path": "skills/evaluating-review-feedback/SKILL.md"
       },
       {
-        "id": "requesting-code-review",
-        "path": "skills/requesting-code-review/SKILL.md"
+        "id": "commissioning-code-review",
+        "path": "skills/commissioning-code-review/SKILL.md"
       },
       {
-        "id": "subagent-driven-development",
-        "path": "skills/subagent-driven-development/SKILL.md"
+        "id": "orchestrating-subagent-builds",
+        "path": "skills/orchestrating-subagent-builds/SKILL.md"
       },
       {
-        "id": "systematic-debugging",
-        "path": "skills/systematic-debugging/SKILL.md"
+        "id": "tracing-root-causes",
+        "path": "skills/tracing-root-causes/SKILL.md"
       },
       {
-        "id": "test-driven-development",
-        "path": "skills/test-driven-development/SKILL.md"
+        "id": "building-test-first",
+        "path": "skills/building-test-first/SKILL.md"
       },
       {
-        "id": "using-git-worktrees",
-        "path": "skills/using-git-worktrees/SKILL.md"
+        "id": "isolating-workspaces",
+        "path": "skills/isolating-workspaces/SKILL.md"
       },
       {
-        "id": "using-practical",
-        "path": "skills/using-practical/SKILL.md"
+        "id": "practical",
+        "path": "skills/practical/SKILL.md"
       },
       {
-        "id": "verification-before-completion",
-        "path": "skills/verification-before-completion/SKILL.md"
+        "id": "verifying-with-evidence",
+        "path": "skills/verifying-with-evidence/SKILL.md"
       },
       {
-        "id": "writing-plans",
-        "path": "skills/writing-plans/SKILL.md"
+        "id": "drafting-implementation-plans",
+        "path": "skills/drafting-implementation-plans/SKILL.md"
       },
       {
-        "id": "writing-skills",
-        "path": "skills/writing-skills/SKILL.md"
+        "id": "authoring-skills",
+        "path": "skills/authoring-skills/SKILL.md"
       }
     ],
     "commands": [],
