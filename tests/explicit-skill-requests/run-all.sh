@@ -14,42 +14,42 @@ PASSED=0
 FAILED=0
 RESULTS=""
 
-# Test: subagent-driven-development, please
-echo ">>> Test 1: subagent-driven-development-please"
-if "$SCRIPT_DIR/run-test.sh" "subagent-driven-development" "$PROMPTS_DIR/subagent-driven-development-please.txt"; then
+# Test: orchestrating-subagent-builds, please
+echo ">>> Test 1: orchestrating-subagent-builds-please"
+if "$SCRIPT_DIR/run-test.sh" "orchestrating-subagent-builds" "$PROMPTS_DIR/orchestrating-subagent-builds-please.txt"; then
     PASSED=$((PASSED + 1))
-    RESULTS="$RESULTS\nPASS: subagent-driven-development-please"
+    RESULTS="$RESULTS\nPASS: orchestrating-subagent-builds-please"
 else
     FAILED=$((FAILED + 1))
-    RESULTS="$RESULTS\nFAIL: subagent-driven-development-please"
+    RESULTS="$RESULTS\nFAIL: orchestrating-subagent-builds-please"
 fi
 echo ""
 
-# Test: use systematic-debugging
-echo ">>> Test 2: use-systematic-debugging"
-if "$SCRIPT_DIR/run-test.sh" "systematic-debugging" "$PROMPTS_DIR/use-systematic-debugging.txt"; then
+# Test: use tracing-root-causes
+echo ">>> Test 2: use-tracing-root-causes"
+if "$SCRIPT_DIR/run-test.sh" "tracing-root-causes" "$PROMPTS_DIR/use-tracing-root-causes.txt"; then
     PASSED=$((PASSED + 1))
-    RESULTS="$RESULTS\nPASS: use-systematic-debugging"
+    RESULTS="$RESULTS\nPASS: use-tracing-root-causes"
 else
     FAILED=$((FAILED + 1))
-    RESULTS="$RESULTS\nFAIL: use-systematic-debugging"
+    RESULTS="$RESULTS\nFAIL: use-tracing-root-causes"
 fi
 echo ""
 
-# Test: please use brainstorming
-echo ">>> Test 3: please-use-brainstorming"
-if "$SCRIPT_DIR/run-test.sh" "brainstorming" "$PROMPTS_DIR/please-use-brainstorming.txt"; then
+# Test: please use discovering-requirements
+echo ">>> Test 3: please-use-discovering-requirements"
+if "$SCRIPT_DIR/run-test.sh" "discovering-requirements" "$PROMPTS_DIR/please-use-discovering-requirements.txt"; then
     PASSED=$((PASSED + 1))
-    RESULTS="$RESULTS\nPASS: please-use-brainstorming"
+    RESULTS="$RESULTS\nPASS: please-use-discovering-requirements"
 else
     FAILED=$((FAILED + 1))
-    RESULTS="$RESULTS\nFAIL: please-use-brainstorming"
+    RESULTS="$RESULTS\nFAIL: please-use-discovering-requirements"
 fi
 echo ""
 
 # Test: mid-conversation execute plan
 echo ">>> Test 4: mid-conversation-execute-plan"
-if "$SCRIPT_DIR/run-test.sh" "subagent-driven-development" "$PROMPTS_DIR/mid-conversation-execute-plan.txt"; then
+if "$SCRIPT_DIR/run-test.sh" "orchestrating-subagent-builds" "$PROMPTS_DIR/mid-conversation-execute-plan.txt"; then
     PASSED=$((PASSED + 1))
     RESULTS="$RESULTS\nPASS: mid-conversation-execute-plan"
 else

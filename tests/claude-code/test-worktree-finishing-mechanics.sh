@@ -8,8 +8,8 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
-USING_SKILL="$REPO_ROOT/skills/using-git-worktrees/SKILL.md"
-FINISHING_SKILL="$REPO_ROOT/skills/finishing-a-development-branch/SKILL.md"
+USING_SKILL="$REPO_ROOT/skills/isolating-workspaces/SKILL.md"
+FINISHING_SKILL="$REPO_ROOT/skills/landing-completed-work/SKILL.md"
 
 FAILURES=0
 TEST_ROOT="$(mktemp -d)"
@@ -298,7 +298,7 @@ poetry_install_only_for_poetry_projects() {
     fi
 }
 
-# The two Step 2 checks in finishing-a-development-branch, by the line that
+# The two Step 2 checks in landing-completed-work, by the line that
 # leads into each: untracked/modified files, then surviving .practical/
 # workspace and brainstorm directories.
 UNTRACKED_CHECK='If `GIT_DIR != GIT_COMMON`, list files that exist only in this worktree:'
@@ -436,7 +436,7 @@ removal_deletes_practical_without_gate() {
     practical="$(skill_fence "$FINISHING_SKILL" "$PRACTICAL_CHECK")"
     remove="$(skill_fence "$FINISHING_SKILL" "$CLEANUP_HEADING")"
     if [[ -z "$untracked" || -z "$practical" || -z "$remove" ]]; then
-        fail "missing Step 2 or Step 6 bash fence in finishing-a-development-branch"
+        fail "missing Step 2 or Step 6 bash fence in landing-completed-work"
         return
     fi
 

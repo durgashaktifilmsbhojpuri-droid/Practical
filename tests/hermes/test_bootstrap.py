@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.abspath(
     os.path.join(os.path.dirname(__file__), "../../.hermes-plugin")
 ))
 
-BOOTSTRAP_MARKER = "practical:using-practical bootstrap for hermes"
+BOOTSTRAP_MARKER = "practical:practical bootstrap for hermes"
 
 # Hermes spills injected context over 10,000 chars to a file, which breaks
 # inline injection semantics. The bootstrap must stay under it with margin.
@@ -50,7 +50,7 @@ class TestSkillsDirResolution:
         m = _load()
         skills = m._skills_dir()
         assert os.path.isfile(
-            os.path.join(skills, "using-practical", "SKILL.md")
+            os.path.join(skills, "practical", "SKILL.md")
         )
 
 
@@ -76,7 +76,7 @@ class TestBootstrapContent:
         m = _load()
         content = _bootstrap()
         ref = os.path.join(
-            m._skills_dir(), "using-practical", "references", "hermes-tools.md"
+            m._skills_dir(), "practical", "references", "hermes-tools.md"
         )
         with open(ref, encoding="utf-8") as f:
             ref_text = f.read().strip()
@@ -87,14 +87,14 @@ class TestBootstrapContent:
 
     def test_skill_view_guidance_present(self):
         content = _bootstrap()
-        assert 'skill_view("practical:brainstorming")' in content
+        assert 'skill_view("practical:discovering-requirements")' in content
         assert 'skill_view("practical:skill-name")' in content
-        assert 'skill_view("practical:test-driven-development")' in content
+        assert 'skill_view("practical:building-test-first")' in content
 
     def test_no_nonexistent_toolsets_or_unprefixed_skill_view(self):
         content = _bootstrap()
         assert "toolsets" not in content
-        assert 'skill_view("brainstorming")' not in content
+        assert 'skill_view("discovering-requirements")' not in content
         assert 'skill_view("skill-name")' not in content
 
     def test_under_hermes_context_spill_limit(self):

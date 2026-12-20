@@ -79,7 +79,7 @@ export const V1_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
 - Create or update todos → \`todowrite\`
 - \`Subagent (general-purpose):\` → \`task\` with \`subagent_type: "general"\`
-- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, so drop the \`practical:\` prefix skills use when they name each other (\`practical:brainstorming\` → \`skill\` with \`name: "brainstorming"\`)
+- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, so drop the \`practical:\` prefix skills use when they name each other (\`practical:discovering-requirements\` → \`skill\` with \`name: "discovering-requirements"\`)
 - Read files → \`read\`
 - Create, edit, or delete files → use \`apply_patch\` when available; otherwise use \`write\` to create or overwrite files, \`edit\` for targeted changes, and \`bash\` for deletion
 - Run shell commands → \`bash\`
@@ -98,7 +98,7 @@ export const V2_MAPPING = `**Tool Mapping for OpenCode:**
 When skills request actions, substitute OpenCode equivalents:
 - Create or update todos → \`todowrite\` when available (\`experimental.todo\`); otherwise track the plan in a markdown file (or the harness's plan facility) instead
 - \`Subagent (general-purpose):\` → \`subagent\` with \`agent: "general"\` (give it \`description\` and \`prompt\`; pass \`sessionID\` to continue a previous subagent)
-- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, so drop the \`practical:\` prefix skills use when they name each other (\`practical:brainstorming\` → \`skill\` with \`id: "brainstorming"\`)
+- Invoke a skill → OpenCode's native \`skill\` tool. Skill ids are bare names, so drop the \`practical:\` prefix skills use when they name each other (\`practical:discovering-requirements\` → \`skill\` with \`id: "discovering-requirements"\`)
 - Read files → \`read\`
 - Create, edit, or delete files → use \`patch\` with \`patchText\` when available; otherwise use \`write\` to create or overwrite files, \`edit\` for targeted changes, and \`shell\` for deletion
 - Run shell commands → \`shell\` (\`command\`, \`workdir\`, \`timeout\`, \`background\`)
@@ -124,8 +124,8 @@ const getBootstrapContent = (toolMapping) => {
   // Return cached result on subsequent calls
   if (_bootstrapCache.has(toolMapping)) return _bootstrapCache.get(toolMapping);
 
-  // Try to load using-practical skill
-  const skillPath = path.join(practicalSkillsDir, 'using-practical', 'SKILL.md');
+  // Try to load practical skill
+  const skillPath = path.join(practicalSkillsDir, 'practical', 'SKILL.md');
   if (!fs.existsSync(skillPath)) {
     _bootstrapCache.set(toolMapping, null);
     return null;
@@ -136,7 +136,7 @@ const getBootstrapContent = (toolMapping) => {
 
   _bootstrapCache.set(toolMapping, `${BOOTSTRAP_MARKER}
 
-**IMPORTANT: The using-practical skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "using-practical" again - that would be redundant.**
+**IMPORTANT: The practical skill content is included below. It is ALREADY LOADED - you are currently following it. Do NOT use the skill tool to load "practical" again - that would be redundant.**
 
 ${content}
 

@@ -42,12 +42,12 @@ else
     exit 1
 fi
 
-# Test 3: Check using-practical skill exists (critical for bootstrap)
-echo "Test 3: Checking using-practical skill (required for bootstrap)..."
-if [ -f "$PRACTICAL_SKILLS_DIR/using-practical/SKILL.md" ]; then
-    echo "  [PASS] using-practical skill exists"
+# Test 3: Check practical skill exists (critical for bootstrap)
+echo "Test 3: Checking practical skill (required for bootstrap)..."
+if [ -f "$PRACTICAL_SKILLS_DIR/practical/SKILL.md" ]; then
+    echo "  [PASS] practical skill exists"
 else
-    echo "  [FAIL] using-practical skill not found (required for bootstrap)"
+    echo "  [FAIL] practical skill not found (required for bootstrap)"
     exit 1
 fi
 
