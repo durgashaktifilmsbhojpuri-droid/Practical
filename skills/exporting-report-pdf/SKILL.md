@@ -103,7 +103,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 Tell the user:
 - `GEO-REPORT.pdf` was generated in the current directory
 - File size
-- Optionally: `open GEO-REPORT.pdf` to preview it
+- Optionally: open `GEO-REPORT.pdf` in your PDF viewer to preview it
 
 ## What the PDF Contains
 
@@ -129,4 +129,4 @@ Tell the user:
 | Chrome not found | Set `CHROME` to the Chrome or Chromium path for your OS (see Step 4) |
 | PDF is blank / empty | Increase `--virtual-time-budget` to 8000 |
 | Cover metadata missing | Check GEO-AUDIT-REPORT.md has the standard header format |
-| Fonts not loading | PDF is rendered offline; system fonts are used as fallback — this is expected |
+| Fonts not loading | The template loads Google Fonts from the internet; check the connection. System fonts are used as fallback. |

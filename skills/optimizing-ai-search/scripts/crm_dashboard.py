@@ -328,7 +328,7 @@ def main():
         view_pipeline(prospects)
 
     console.print(
-        f"[dim]CRM: {CRM_PATH}   |   /geo audit <domain> to add prospects[/dim]\n"
+        f"[dim]CRM: {CRM_PATH}   |   /optimizing-ai-search audit <domain> to add prospects[/dim]\n"
     )
 
 

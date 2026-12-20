@@ -1,6 +1,6 @@
 # Practical
 
-Practical gives coding agents a consistent way to take software work from an idea to a verified change. It combines a bootstrap that helps agents discover the right guidance with 18 focused, reusable skills for planning, implementation, testing, review, and safe delivery.
+Practical gives coding agents a consistent way to take software work from an idea to a verified change. It combines a bootstrap that helps agents discover the right guidance with 18 core skills for planning, implementation, testing, review, and safe delivery, plus 15 AI-search (GEO) skills.
 
 ## Table of Contents
 
@@ -370,6 +370,23 @@ Practical is built by [durgashaktifilmsbhojpuri-droid](https://blog.fsck.com) an
 - [`diagnosing-session-failures`](skills/diagnosing-session-failures/SKILL.md) - Investigate agent-session problems using evidence.
 - [`authoring-skills`](skills/authoring-skills/SKILL.md) - Create and test Practical skills.
 - [`practical`](skills/practical/SKILL.md) - Bootstrap and routing guidance for the skill library.
+
+**AI search (GEO)**
+- [`optimizing-ai-search`](skills/optimizing-ai-search/SKILL.md) - Master skill for website GEO and SEO analysis.
+- [`assessing-ai-visibility`](skills/assessing-ai-visibility/SKILL.md) - Full AI-search audit with a composite GEO score.
+- [`scoring-ai-citability`](skills/scoring-ai-citability/SKILL.md) - Score and rewrite passages for AI citation.
+- [`mapping-ai-crawler-access`](skills/mapping-ai-crawler-access/SKILL.md) - Check whether AI crawlers are allowed by robots.txt, meta tags, and headers.
+- [`crafting-llms-txt`](skills/crafting-llms-txt/SKILL.md) - Create, validate, or improve a site's llms.txt.
+- [`scanning-brand-authority`](skills/scanning-brand-authority/SKILL.md) - Check brand visibility on the platforms AI models use.
+- [`tuning-for-ai-platforms`](skills/tuning-for-ai-platforms/SKILL.md) - Optimize for Google AI Overviews, ChatGPT, Perplexity, Gemini, and Bing Copilot.
+- [`structuring-schema-markup`](skills/structuring-schema-markup/SKILL.md) - Audit, validate, and write Schema.org JSON-LD structured data.
+- [`inspecting-technical-seo`](skills/inspecting-technical-seo/SKILL.md) - Check crawlability, indexability, security, speed, and server-side rendering.
+- [`evaluating-content-eeat`](skills/evaluating-content-eeat/SKILL.md) - Judge content quality and E-E-A-T for AI citation.
+- [`compiling-client-report`](skills/compiling-client-report/SKILL.md) - Turn finished audit results into a client-ready report.
+- [`exporting-report-pdf`](skills/exporting-report-pdf/SKILL.md) - Turn a finished audit report into a styled PDF.
+- [`managing-prospect-pipeline`](skills/managing-prospect-pipeline/SKILL.md) - Track GEO leads, prospects, and clients.
+- [`drafting-service-proposals`](skills/drafting-service-proposals/SKILL.md) - Write a GEO service proposal from audit data.
+- [`comparing-monthly-progress`](skills/comparing-monthly-progress/SKILL.md) - Compare a baseline audit with a current one.
 
 ## Philosophy
 
