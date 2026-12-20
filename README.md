@@ -1,6 +1,6 @@
 # Practical
 
-Practical is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
+Practical gives coding agents a consistent way to take software work from an idea to a verified change. It combines a bootstrap that helps agents discover the right guidance with 18 focused, reusable skills for planning, implementation, testing, review, and safe delivery.
 
 ## Table of Contents
 
@@ -35,15 +35,19 @@ Practical is a complete software development methodology for your coding agents,
 
 ## How it works
 
-It starts from the moment you fire up your coding agent. As soon as it sees that you're building something, it *doesn't* just jump into trying to write code. Instead, it steps back and asks you what you're really trying to do. 
+Practical is installed as a plugin or package in your coding agent. Its `practical` bootstrap points the agent to the available skills; the agent selects relevant guidance as the work calls for it, rather than requiring you to remember a command for every task.
 
-Once it's teased a spec out of the conversation, it shows it to you in chunks short enough to actually read and digest. 
+For a larger change, the workflow typically looks like this:
 
-After you've signed off on the design, your agent puts together an implementation plan that's clear enough for an enthusiastic junior engineer with poor taste, no judgement, no project context, and an aversion to testing to follow. It emphasizes true red/green TDD, YAGNI (You Aren't Gonna Need It), and DRY. 
+1. **Understand the request.** `discovering-requirements` helps clarify the goal and agree on what to build.
+2. **Plan the work.** `drafting-implementation-plans` turns an approved design into concrete, verifiable tasks.
+3. **Set up to implement.** `isolating-workspaces` provides a separate workspace when the work needs one.
+4. **Make the change.** Choose `orchestrating-subagent-builds` for task-by-task implementation and review, or `running-plans-inline` to execute the plan in the current session.
+5. **Protect existing behavior.** `changing-code-safely` guides the agent to inspect the project, search for existing solutions, keep the patch focused, and check for regressions.
+6. **Verify the right things.** `building-test-first` guides test-driven changes. For user-facing changes, `driving-browser-flows` calls for real-browser checks; for authentication, APIs, secrets, or payments, `auditing-security-surface` calls for focused security checks.
+7. **Review and finish.** `commissioning-code-review`, `evaluating-review-feedback`, `verifying-with-evidence`, and `landing-completed-work` help review the result and report what was actually checked.
 
-Next up, once you say "go", it launches a *orchestrating-subagent-builds* process, having agents work through each engineering task, inspecting and reviewing their work, and continuing forward. It's not uncommon for your agent to work autonomously for a couple hours at a time without deviating from the plan you put together.
-
-There's a bunch more to it, but that's the core of the system. And because the skills trigger automatically, you don't need to do anything special. Your coding agent just has Practical.
+Small changes do not need the whole sequence. The agent should use the skills that fit the request and its risks.
 
 ## Commercial Services
 
@@ -341,28 +345,31 @@ Practical is built by [durgashaktifilmsbhojpuri-droid](https://blog.fsck.com) an
 
 ### Skills Library
 
-**Testing**
-- **building-test-first** - RED-GREEN-REFACTOR cycle (includes `writing-good-tests.md` reference)
+**Planning and implementation**
+- [`discovering-requirements`](skills/discovering-requirements/SKILL.md) - Clarify what to build before implementation.
+- [`drafting-implementation-plans`](skills/drafting-implementation-plans/SKILL.md) - Turn approved requirements into testable tasks.
+- [`isolating-workspaces`](skills/isolating-workspaces/SKILL.md) - Create a separate workspace for planned work.
+- [`orchestrating-subagent-builds`](skills/orchestrating-subagent-builds/SKILL.md) - Implement plans with a fresh implementer and review at each task.
+- [`running-plans-inline`](skills/running-plans-inline/SKILL.md) - Execute a plan in the current session with a final review.
+- [`changing-code-safely`](skills/changing-code-safely/SKILL.md) - Audit existing behavior, search before adding, keep changes minimal, and check regressions.
+- [`coordinating-parallel-agents`](skills/coordinating-parallel-agents/SKILL.md) - Coordinate independent work across agents.
 
-**Debugging**
-- **tracing-root-causes** - 4-phase root cause process (includes root-cause-tracing, defense-in-depth, condition-based-waiting techniques)
-- **verifying-with-evidence** - Ensure it's actually fixed
-- **diagnosing-session-failures** - Work out what went wrong in a session, with evidence; export a scrubbed bundle or file an issue
+**Testing and verification**
+- [`building-test-first`](skills/building-test-first/SKILL.md) - Use the RED-GREEN-REFACTOR test-driven development cycle.
+- [`driving-browser-flows`](skills/driving-browser-flows/SKILL.md) - Exercise user-facing flows in a real browser.
+- [`verifying-with-evidence`](skills/verifying-with-evidence/SKILL.md) - Verify results before reporting work as complete.
 
-**Collaboration** 
-- **discovering-requirements** - Drawing out intent before building
-- **drafting-implementation-plans** - Detailed implementation plans
-- **running-plans-inline** - Inline plan execution: one context, one final review
-- **coordinating-parallel-agents** - Concurrent subagent workflows
-- **commissioning-code-review** - Pre-review checklist
-- **evaluating-review-feedback** - Responding to feedback
-- **isolating-workspaces** - Parallel development branches
-- **landing-completed-work** - Merge/PR decision workflow
-- **orchestrating-subagent-builds** - Fast iteration with single-pass task review (spec compliance + code quality)
+**Security and review**
+- [`auditing-security-surface`](skills/auditing-security-surface/SKILL.md) - Check relevant authentication, authorization, input, secrets, and payment risks; report what was and was not checked.
+- [`commissioning-code-review`](skills/commissioning-code-review/SKILL.md) - Request a focused review of changes.
+- [`evaluating-review-feedback`](skills/evaluating-review-feedback/SKILL.md) - Assess and respond to review feedback.
+- [`landing-completed-work`](skills/landing-completed-work/SKILL.md) - Verify completed work and choose how to finish the branch.
 
-**Meta**
-- **authoring-skills** - Create new skills following best practices (includes testing methodology)
-- **practical** - Introduction to the skills system
+**Debugging and skill development**
+- [`tracing-root-causes`](skills/tracing-root-causes/SKILL.md) - Find causes systematically instead of guessing.
+- [`diagnosing-session-failures`](skills/diagnosing-session-failures/SKILL.md) - Investigate agent-session problems using evidence.
+- [`authoring-skills`](skills/authoring-skills/SKILL.md) - Create and test Practical skills.
+- [`practical`](skills/practical/SKILL.md) - Bootstrap and routing guidance for the skill library.
 
 ## Philosophy
 
@@ -397,4 +404,4 @@ MIT License - see LICENSE file for details
 
 ## Visual companion telemetry
 
-Because skills and plugins don't provide any feedback to creators, we have no idea how many of you are using Practical. By default, the Practical logo on brainstorming's optional visual companion feature is loaded from our website. It includes the version of Practical in use. It does not include any details about your project, prompt, or coding agent. We don't see your clicks or anything about what you're building. This helps us have a rough idea of how many folks are using Practical and which version of Practical they're using. It's 100% optional. To disable this, set the environment variable `PRACTICAL_DISABLE_TELEMETRY` to any true value. Practical also honors Claude Code's `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` opt-outs.
+Because skills and plugins don't provide any feedback to creators, we have no idea how many of you are using Practical. By default, the Practical logo for the optional visual companion in `discovering-requirements` is loaded from our website. It includes the version of Practical in use. It does not include any details about your project, prompt, or coding agent. We don't see your clicks or anything about what you're building. This helps us have a rough idea of how many folks are using Practical and which version of Practical they're using. It's 100% optional. To disable this, set the environment variable `PRACTICAL_DISABLE_TELEMETRY` to any true value. Practical also honors Claude Code's `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` opt-outs.
