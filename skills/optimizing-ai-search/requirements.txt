@@ -1,0 +1,10 @@
+# Python packages used by the scripts in this folder. Versions are pinned.
+requests==2.34.2
+beautifulsoup4==4.15.0
+# fetch_page.py HTML parser
+lxml==6.2.1
+# crm_dashboard.py
+rich==15.0.0
+# scripts/webapp/app.py
+flask==3.1.3
+# Not Python packages: pandoc and Google Chrome (exporting-report-pdf).

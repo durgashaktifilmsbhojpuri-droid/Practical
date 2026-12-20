@@ -32,6 +32,8 @@ When multiple skills apply, process skills come first — they set the approach,
 - Changing code in an existing project → practical:changing-code-safely before editing.
 - A change affects what users see or click → practical:driving-browser-flows.
 - Authentication, authorization, API input, secrets, or payments → practical:auditing-security-surface.
+- GEO, SEO, AI search visibility, citability, crawlers, llms.txt, brand mentions, platform optimization, schema, technical SEO, content E-E-A-T, or a website audit → practical:optimizing-ai-search (or a matching AI-search skill such as practical:assessing-ai-visibility for a full site audit).
+- GEO report, PDF report, proposal, prospect CRM, or monthly comparison → practical:compiling-client-report, practical:exporting-report-pdf, practical:drafting-service-proposals, practical:managing-prospect-pipeline, practical:comparing-monthly-progress.
 
 ## Red Flags
 
