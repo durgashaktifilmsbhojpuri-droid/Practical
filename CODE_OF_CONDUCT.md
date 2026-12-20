@@ -1,4 +1,4 @@
-# Prime Radiant Community Code of Conduct
+# Practical Community Code of Conduct
 
 ## Our Pledge
 
@@ -6,7 +6,7 @@ We pledge to make our community welcoming, safe, and equitable for all.
 
 We are committed to fostering an environment that respects and promotes the dignity, rights, and contributions of all individuals, regardless of characteristics including race, ethnicity, caste, color, age, physical characteristics, neurodiversity, disability, sex or gender, gender identity or expression, sexual orientation, language, philosophy or religion, national or social origin, socio-economic position, level of education, or other status. The same privileges of participation are extended to everyone who participates in good faith and in accordance with this Covenant.
 
-The guidelines within and enforcement of the Prime Radiant Community Code of Conduct apply equally to everyone participating in the Prime Radiant community, including members of the Prime Radiant team.
+The guidelines within and enforcement of the Practical Community Code of Conduct apply equally to everyone participating in the Practical community, including members of the Practical team.
 
 ## Encouraged Behaviors
 
@@ -39,7 +39,7 @@ We agree to restrict the following behaviors in our community. Instances, threat
 
 1. **Divisive topics.** Discussing inflammatory topics that are unrelated to the community as a whole.
 2. **Offensive content.** Any text or image that is offensive or violates any of the other restricted behaviors, including as part of a username, profile, status, avatar, or other publicly displayed identifier.
-3. **Misleading identity.** Impersonating someone else for any reason, misrepresenting yourself as associated with Prime Radiant or any company, or pretending to be someone else to evade enforcement actions.
+3. **Misleading identity.** Impersonating someone else for any reason, misrepresenting yourself as associated with Practical or any company, or pretending to be someone else to evade enforcement actions.
 4. **Failing to credit sources.** Not properly crediting the sources of content you contribute, or representing work created by someone else as your own.
 5. **Advertising and promotional materials.** Sharing marketing or other commercial content, invite links, or irrelevant self-promotion, as well as buying, trading, or asking for donations.
 6. **Spam posts.** Spamming, including, but not limited to, posting a flood of messages in a short period of time, irrelevant content, or excessive links.
@@ -51,7 +51,7 @@ We agree to restrict the following behaviors in our community. Instances, threat
 
 Tensions can occur between community members even when they are trying their best to collaborate. Not every conflict represents a code of conduct violation, and this Code of Conduct reinforces encouraged behaviors and norms that can help avoid conflicts and minimize harm. You are welcome to report concerns, even if they seem minor, as they can be helpful in identifying patterns of behavior that may not be concerning in isolation, but when viewed collectively may be more significant.
 
-When an incident does occur, it is important to report it promptly. To report a possible violation anywhere in the community, email [conduct@primeradiant.com](mailto:conduct@primeradiant.com). On the Prime Radiant Discord server, you can mention `@moderators` in a public channel, or report via a support ticket, created through the `#support-ticket` channel. In the event that you need to report a member of the Prime Radiant team, you can contact Kattni at [kattni@primeradiant.com](mailto:kattni@primeradiant.com) or Drew at [drew@primeradiant.com](mailto:drew@primeradiant.com).
+When an incident does occur, it is important to report it promptly. To report a possible violation anywhere in the community, email [conduct@github.com/durgashaktifilmsbhojpuri-droid](mailto:conduct@github.com/durgashaktifilmsbhojpuri-droid). On the Practical Discord server, you can mention `@moderators` in a public channel, or report via a support ticket, created through the `#support-ticket` channel. In the event that you need to report a member of the Practical team, you can contact Kattni at [kattni@github.com/durgashaktifilmsbhojpuri-droid](mailto:kattni@github.com/durgashaktifilmsbhojpuri-droid) or Drew at [drew@github.com/durgashaktifilmsbhojpuri-droid](mailto:drew@github.com/durgashaktifilmsbhojpuri-droid).
 
 Community Moderators take reports of violations seriously and will make every effort to respond in a timely manner. They will investigate all reports of code of conduct violations, reviewing messages, logs, and recordings, or interviewing witnesses and other participants. Community Moderators will keep investigation and enforcement actions as transparent as possible while prioritizing safety and confidentiality. In order to honor these values, enforcement actions are carried out in private with the involved parties, but communicating to the whole community may be part of a mutually agreed upon resolution. If moderators determine that a public statement needs to be made, the identities of all victims and reporters will remain confidential unless those individuals instruct otherwise.
 
@@ -117,9 +117,9 @@ This enforcement ladder is intended as a guideline. It does not limit the abilit
 
 ## Scope
 
-This Code of Conduct applies within all community spaces, including GitHub and the Prime Radiant Discord server. It also applies when an individual is officially representing the community in public or other spaces. Examples of representing the community include using an official email address, posting via an official social media account, or acting as an appointed representative at an online or offline event.
+This Code of Conduct applies within all community spaces, including GitHub and the Practical Discord server. It also applies when an individual is officially representing the community in public or other spaces. Examples of representing the community include using an official email address, posting via an official social media account, or acting as an appointed representative at an online or offline event.
 
-Behavior outside of official Prime Radiant spaces may also be considered as supporting evidence for a report if that behavior establishes a pattern, or represents a potential risk to the Prime Radiant community.
+Behavior outside of official Practical spaces may also be considered as supporting evidence for a report if that behavior establishes a pattern, or represents a potential risk to the Practical community.
 
 ## Attribution
 

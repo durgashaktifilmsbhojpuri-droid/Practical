@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "name": "superpowers",
-  "displayName": "Superpowers",
+  "name": "practical",
+  "displayName": "Practical",
   "version": "7.1.0",
   "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
   "compat": {
@@ -15,8 +15,8 @@
         "path": "skills/brainstorming/SKILL.md"
       },
       {
-        "id": "diagnosing-superpowers",
-        "path": "skills/diagnosing-superpowers/SKILL.md"
+        "id": "diagnosing-practical",
+        "path": "skills/diagnosing-practical/SKILL.md"
       },
       {
         "id": "dispatching-parallel-agents",
@@ -55,8 +55,8 @@
         "path": "skills/using-git-worktrees/SKILL.md"
       },
       {
-        "id": "using-superpowers",
-        "path": "skills/using-superpowers/SKILL.md"
+        "id": "using-practical",
+        "path": "skills/using-practical/SKILL.md"
       },
       {
         "id": "verification-before-completion",

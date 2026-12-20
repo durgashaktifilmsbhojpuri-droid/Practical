@@ -1,19 +1,19 @@
 {
-  "name": "superpowers-dev",
-  "description": "Development marketplace for Superpowers core skills library",
+  "name": "practical-dev",
+  "description": "Development marketplace for Practical core skills library",
   "owner": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "durgashaktifilmsbhojpuri-droid",
+    "email": "durgashaktifilmsbhojpuri-droid@users.noreply.github.com"
   },
   "plugins": [
     {
-      "name": "superpowers",
+      "name": "practical",
       "description": "Core skills library for Muse: TDD, debugging, collaboration patterns, and proven techniques",
       "version": "7.1.0",
       "source": "./",
       "author": {
-        "name": "Jesse Vincent",
-        "email": "jesse@fsck.com"
+        "name": "durgashaktifilmsbhojpuri-droid",
+        "email": "durgashaktifilmsbhojpuri-droid@users.noreply.github.com"
       }
     }
   ]

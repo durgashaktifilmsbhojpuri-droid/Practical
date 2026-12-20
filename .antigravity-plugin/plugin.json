@@ -1,6 +1,6 @@
 {
-  "name": "superpowers",
-  "displayName": "Superpowers",
+  "name": "practical",
+  "displayName": "Practical",
   "version": "7.1.0",
   "description": "Make your coding agent a better engineer",
   "logo": "assets/antigravity-logo.png",
@@ -18,10 +18,10 @@
     "workflows"
   ],
   "author": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "durgashaktifilmsbhojpuri-droid",
+    "email": "durgashaktifilmsbhojpuri-droid@users.noreply.github.com"
   },
-  "homepage": "https://github.com/obra/superpowers",
-  "repository": "https://github.com/obra/superpowers",
+  "homepage": "https://github.com/durgashaktifilmsbhojpuri-droid/Practical",
+  "repository": "https://github.com/durgashaktifilmsbhojpuri-droid/Practical",
   "license": "MIT"
 }

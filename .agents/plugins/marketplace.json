@@ -1,11 +1,11 @@
 {
-  "name": "superpowers-dev",
+  "name": "practical-dev",
   "interface": {
-    "displayName": "Superpowers Dev"
+    "displayName": "Practical Dev"
   },
   "plugins": [
     {
-      "name": "superpowers",
+      "name": "practical",
       "source": {
         "source": "url",
         "url": "./"

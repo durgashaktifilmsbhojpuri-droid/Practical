@@ -113,7 +113,7 @@ if (typeof survivingContextHook !== 'function') {
   };
   await survivingContextHook(event);
   const count = event.messages.flatMap((message) => message.content).filter(
-    (part) => part.type === 'text' && part.text.startsWith('<EXTREMELY_IMPORTANT>\nYou have superpowers.')
+    (part) => part.type === 'text' && part.text.startsWith('<EXTREMELY_IMPORTANT>\nYou have practical.')
   ).length;
   if (count !== 1) failures.push(`expected surviving bootstrap once, got ${count}`);
 }
@@ -141,9 +141,9 @@ const frontmatterFixtures = {
     expected: 'Folded line one line two',
   },
 };
-const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'superpowers-frontmatter-'));
+const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'practical-frontmatter-'));
 try {
-  const fixturePlugin = path.join(fixtureRoot, '.opencode', 'plugins', 'superpowers.js');
+  const fixturePlugin = path.join(fixtureRoot, '.opencode', 'plugins', 'practical.js');
   fs.mkdirSync(path.dirname(fixturePlugin), { recursive: true });
   fs.writeFileSync(path.join(fixtureRoot, 'package.json'), '{"type":"module"}\n');
   fs.copyFileSync(pluginPath, fixturePlugin);

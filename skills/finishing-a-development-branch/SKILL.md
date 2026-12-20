@@ -60,13 +60,13 @@ If it prints anything, the worktree cannot be cleaned up until your human
 partner decides what happens to those files (see Step 6). Tests and the
 chosen integration can still go ahead.
 
-Superpowers' own plan workspaces and persisted brainstorm sessions ignore
+Practical' own plan workspaces and persisted brainstorm sessions ignore
 themselves, so `git status` omits them and Step 6's `git worktree remove`
 deletes them without refusing. From the top of the worktree, check for
 surviving directories there too:
 
 ```bash
-find .superpowers/sdd .superpowers/brainstorm -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true
+find .practical/sdd .practical/brainstorm -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true
 ```
 
 Each printed directory (an unfinished or sibling plan workspace, or a
@@ -210,13 +210,13 @@ Step 2, from before that directory change.
 
 **If `GIT_DIR == GIT_COMMON`:** Normal repo, no worktree to clean up. Done.
 
-**If `WORKTREE_PATH` is under `.worktrees/` or `worktrees/`, or under the worktree directory your instructions declare:** Superpowers
+**If `WORKTREE_PATH` is under `.worktrees/` or `worktrees/`, or under the worktree directory your instructions declare:** Practical
 created this worktree — we own cleanup:
 
 Run the block below only when both Step 2 checks, re-run against
 `"$WORKTREE_PATH"` (`git -C "$WORKTREE_PATH" status --porcelain -uall` and
-`find "$WORKTREE_PATH/.superpowers/sdd" "$WORKTREE_PATH/.superpowers/brainstorm" -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true`),
-print nothing (`git worktree remove` deletes `.superpowers/` without
+`find "$WORKTREE_PATH/.practical/sdd" "$WORKTREE_PATH/.practical/brainstorm" -mindepth 1 -maxdepth 1 -type d 2>/dev/null || true`),
+print nothing (`git worktree remove` deletes `.practical/` without
 refusing):
 
 ```bash
@@ -248,7 +248,7 @@ Act only on the choice they pick. No answer means (d), leave the
 worktree. Never pick (c), delete, for them, and never describe deleted
 files as recoverable.
 
-Directories under `.superpowers/` are local scratch and mockups, not
+Directories under `.practical/` are local scratch and mockups, not
 branch commits — move them into `<main repo root>`, delete them, or leave
 the worktree as it is; never commit or force-add (`git add -f`) them.
 Once both Step 2 checks print nothing, remove the worktree.

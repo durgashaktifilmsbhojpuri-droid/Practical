@@ -1,7 +1,7 @@
 .worktrees/
 .private-journal/
 .claude/
-.superpowers/
+.practical/
 .DS_Store
 node_modules/
 inspo
