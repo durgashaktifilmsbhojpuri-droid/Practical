@@ -46,4 +46,7 @@ server_mod = importlib.util.module_from_spec(spec)
 sys.modules["practical_mcp.server"] = server_mod
 spec.loader.exec_module(server_mod)
 
-app = server_mod.build_server().streamable_http_app()
+from mcp.server.transport_security import TransportSecuritySettings
+
+_TS = TransportSecuritySettings(enable_dns_rebinding_protection=False)
+app = server_mod.build_server().streamable_http_app(transport_security=_TS)
