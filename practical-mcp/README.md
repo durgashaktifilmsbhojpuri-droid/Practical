@@ -158,9 +158,9 @@ This avoids the `../skills` copy dependency entirely, because skills already liv
 5. Leave **Build Command**, **Output Directory**, and **Install Command** at their defaults (Vercel reads `requirements.txt` and serves `api/index.py`).
 6. Add a custom domain `xyz.com` in the project's **Domains** tab and follow the DNS instructions.
 
-### Alternative (root = practical-mcp)
+### Note
 
-If you prefer to set **Root Directory** to `practical-mcp`, keep the `buildCommand` in `practical-mcp/vercel.json`. It copies `../skills` into the bundle at build time. This depends on the parent folder being available during build; if the copy fails, skill discovery falls back to any `skills/` folder found nearby, otherwise the server starts with no skills.
+Deployment uses the repository root only. The `api/index.py`, `vercel.json`, `runtime.txt`, and `requirements.txt` files live at the repository root. Do not set a separate Root Directory in Vercel.
 
 ### Environment variables (Vercel dashboard)
 
