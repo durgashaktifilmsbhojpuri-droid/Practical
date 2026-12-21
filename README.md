@@ -5,18 +5,15 @@ Practical gives coding agents a consistent way to take software work from an ide
 ## Table of Contents
 
 - [How it works](#how-it-works)
-- [Commercial Services](#commercial-services)
 - [Getting Started](#installation)
   - [Claude Code](#claude-code)
   - [Antigravity](#antigravity)
-  - [Codex App](#codex-app)
   - [Codex CLI](#codex-cli)
   - [Cursor](#cursor)
   - [Devin CLI](#devin-cli)
   - [Factory Droid](#factory-droid)
   - [Gemini CLI](#gemini-cli)
   - [GitHub Copilot CLI](#github-copilot-cli)
-  - [Grok Build CLI](#grok-build-cli)
   - [Kimi Code](#kimi-code)
   - [OpenCode](#opencode)
   - [Pi](#pi)
@@ -31,7 +28,7 @@ Practical gives coding agents a consistent way to take software work from an ide
 - [Contributing](#contributing)
 - [Updating](#updating)
 - [License](#license)
-- [Visual companion telemetry](#visual-companion-telemetry)
+- [Visual companion logo](#visual-companion-logo)
 
 ## How it works
 
@@ -49,31 +46,13 @@ For a larger change, the workflow typically looks like this:
 
 Small changes do not need the whole sequence. The agent should use the skills that fit the request and its risks.
 
-## Commercial Services
-
-If you're using Practical in enterprise and could benefit from commercial support, additional tooling, or managed spending, please don't hesitate to drop us a line at sales@github.com/durgashaktifilmsbhojpuri-droid.
-
 ## Installation
 
 Installation differs by harness. If you use more than one, install Practical separately for each one.
 
 ### Claude Code
 
-Practical is available via the [official Claude plugin marketplace](https://claude.com/plugins/practical)
-
-#### Official Marketplace
-
-- Install the plugin from Anthropic's official marketplace:
-
-  ```bash
-  /plugin install practical@claude-plugins-official
-  ```
-
-#### Practical Marketplace
-
-The Practical marketplace provides Practical and some other related plugins for Claude Code.
-
-- Register the marketplace:
+- Register this repository's marketplace:
 
   ```bash
   /plugin marketplace add durgashaktifilmsbhojpuri-droid/Practical
@@ -97,41 +76,24 @@ Antigravity lists each installed skill's description, and the description of
 the `practical` skill prompts the model to load that skill at the start
 of a conversation. Reinstall with the same command to update.
 
-### Codex App
-
-Practical is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).
-
-- In the Codex app, click on Plugins in the sidebar.
-- You should see `Practical` in the Coding section.
-- Click the `+` next to Practical and follow the prompts.
-
 ### Codex CLI
 
-Practical is available via the [official Codex plugin marketplace](https://github.com/openai/plugins).
+This fork is not listed in the official Codex plugin marketplace. Add this repository as a marketplace and install Practical from it:
 
-- Open the plugin search interface:
+```bash
+codex plugin marketplace add durgashaktifilmsbhojpuri-droid/Practical
+codex plugin add practical@practical-dev
+```
 
-  ```bash
-  /plugins
-  ```
-
-- Search for Practical:
-
-  ```bash
-  practical
-  ```
-
-- Select `Install Plugin`.
+Start a new Codex session after installation so the skills load.
 
 ### Cursor
 
-- In Cursor Agent chat, install from marketplace:
+- In Cursor Agent chat, add this repository as a plugin:
 
   ```text
-  /add-plugin practical
+  /add-plugin https://github.com/durgashaktifilmsbhojpuri-droid/Practical
   ```
-
-- Or search for "practical" in the plugin marketplace.
 
 ### Devin CLI
 
@@ -189,35 +151,9 @@ Practical is available via the [official Codex plugin marketplace](https://githu
   copilot plugin install practical@practical-marketplace
   ```
 
-### Grok Build CLI
-
-Practical is available via the [official Grok plugin marketplace](https://github.com/xai-org/plugin-marketplace).
-
-- Install the plugin from xAI's official marketplace:
-
-  ```bash
-  grok plugin install practical@xai-official --trust
-  ```
-
-- Or open the marketplace in the TUI, search for Practical, and install it:
-
-  ```text
-  /marketplace
-  ```
-
 ### Kimi Code
 
-Practical is available in Kimi Code's plugin marketplace.
-
-- Open Kimi Code's plugin manager:
-
-  ```text
-  /plugins
-  ```
-
-- Go to `Marketplace` > `Practical` and install it.
-
-- Or install directly from this repository:
+- Install directly from this repository:
 
   ```text
   /plugins install https://github.com/durgashaktifilmsbhojpuri-droid/Practical
@@ -335,11 +271,10 @@ The skill reads the session transcript, reports what happened with line-level ev
 
 ## Community
 
-Practical is built by [durgashaktifilmsbhojpuri-droid](https://blog.fsck.com) and the rest of the folks at [Practical](https://github.com/durgashaktifilmsbhojpuri-droid).
+Practical is maintained by [durgashaktifilmsbhojpuri-droid](https://github.com/durgashaktifilmsbhojpuri-droid) as a fork of the open-source [Practical](https://github.com/prime-radiant-inc/practical) project by Jesse Vincent.
 
-- **Discord**: [Join us](https://discord.gg/35wsABTejz) for community support, questions, and sharing what you're building with Practical
 - **Issues**: https://github.com/durgashaktifilmsbhojpuri-droid/Practical/issues
-- **Release announcements**: [Sign up](https://github.com/durgashaktifilmsbhojpuri-droid/Practical/) to get notified about new versions
+- **Source**: https://github.com/durgashaktifilmsbhojpuri-droid/Practical
 
 ## What's Inside
 
@@ -395,21 +330,18 @@ Practical is built by [durgashaktifilmsbhojpuri-droid](https://blog.fsck.com) an
 - **Complexity reduction** - Simplicity as primary goal
 - **Evidence over claims** - Verify before declaring success
 
-Read [the original release announcement](https://blog.fsck.com/2025/10/09/practical/).
+This fork keeps the MIT license of the original Practical project and credits its author, Jesse Vincent.
 
 ## Contributing
 
-The general contribution process for Practical is below. Keep in mind that we don't generally accept contributions of new skills and that any updates to skills must work across all of the coding agents we support. We also don't accept agent-written PRs that fix issues filed by someone else unless a maintainer asked for one, even when you hit the same problem; add your report to the existing issue instead.
+Contributions to this fork are welcome through GitHub issues and pull requests.
 
-1. Fork the repository
-2. Switch to the 'dev' branch
-3. Create a branch for your work
-4. Follow the `authoring-skills` skill for creating and testing new and modified skills
-5. Submit a PR, filling in every section of the pull request template, including the summary a human writes in their own words.
+1. Open an issue to describe the problem or idea.
+2. Create a branch for your work.
+3. Read `skills/authoring-skills/SKILL.md` before you change a skill.
+4. Run the relevant tests in `tests/` and describe what you checked in your pull request.
 
-Skill-behavior tests use the Quorum eval harness from [practical-evals](https://github.com/prime-radiant-inc/practical-evals/), cloned into `evals/` — see `evals/README.md` for setup. Plugin-infrastructure tests live at `tests/` and run via the relevant `run-*.sh` or `npm test`.
-
-See `skills/authoring-skills/SKILL.md` for the complete guide.
+Upstream contribution rules live in the [original Practical repository](https://github.com/prime-radiant-inc/practical).
 
 ## Updating
 
@@ -419,6 +351,6 @@ Practical updates are somewhat coding-agent dependent, but are often automatic.
 
 MIT License - see LICENSE file for details
 
-## Visual companion telemetry
+## Visual companion logo
 
-Because skills and plugins don't provide any feedback to creators, we have no idea how many of you are using Practical. By default, the Practical logo for the optional visual companion in `discovering-requirements` is loaded from our website. It includes the version of Practical in use. It does not include any details about your project, prompt, or coding agent. We don't see your clicks or anything about what you're building. This helps us have a rough idea of how many folks are using Practical and which version of Practical they're using. It's 100% optional. To disable this, set the environment variable `PRACTICAL_DISABLE_TELEMETRY` to any true value. Practical also honors Claude Code's `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` opt-outs.
+The visual companion in `discovering-requirements` tries to load its logo from a GitHub URL. The request includes only the Practical version in the query string. It does not include your project, prompt, or coding agent details. This fork does not collect telemetry. To disable the remote logo and use the text fallback, set `PRACTICAL_DISABLE_TELEMETRY` to any true value. Practical also honors Claude Code's `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` opt-outs.

@@ -1,0 +1,8 @@
+# Dependencies for the GEO MCP server (Python 3.10+).
+mcp==2.4.0
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.2.1
+
+# Test only.
+# pytest
