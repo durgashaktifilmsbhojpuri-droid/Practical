@@ -72,6 +72,24 @@ def skills_dir() -> Path:
     raw = os.environ.get("PRACTICAL_MCP_SKILLS_DIR")
     if raw:
         return Path(raw).expanduser().resolve()
+    # Local dev: skills live at the repo root. Vercel bundle: copied into
+    # the practical-mcp folder during build. Prefer whichever exists.
+    candidates = [
+        (PACKAGE_DIR.parent / "skills").resolve(),
+        (REPO_ROOT / "skills").resolve(),
+    ]
+    # Walk upward in case the layout differs (e.g. monorepo subfolder).
+    for parent in PACKAGE_DIR.parents:
+        candidate = (parent / "skills").resolve()
+        if candidate.is_dir() and (candidate / "optimizing-ai-search" / "SKILL.md").is_file():
+            candidates.append(candidate)
+    for candidate in candidates:
+        if candidate.is_dir() and (candidate / "optimizing-ai-search" / "SKILL.md").is_file():
+            return candidate
+    # Fall back to the first candidate so errors stay readable.
+    for candidate in candidates:
+        if candidate.is_dir():
+            return candidate
     return (REPO_ROOT / "skills").resolve()
 
 
@@ -85,4 +103,7 @@ def prospects_dir() -> Path:
     raw = os.environ.get("GEO_PROSPECTS_DIR")
     if raw:
         return Path(raw).expanduser().resolve()
+    # Vercel serverless has a read-only filesystem except /tmp.
+    if os.environ.get("VERCEL"):
+        return Path("/tmp/.geo-prospects").resolve()
     return (Path.home() / ".geo-prospects").resolve()

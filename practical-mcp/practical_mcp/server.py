@@ -18,7 +18,7 @@ SERVER_INSTRUCTIONS = (
     "fetch_llms_txt, crawl_sitemap, extract_content_blocks, score_page_citability, "
     "validate_llms_txt, generate_llms_txt, scan_brand. "
     "Use the CRM tools to track prospects under ~/.geo-prospects. "
-    "All 15 GEO skills are available as prompts with the same names as the skills. "
+    "All 33 Practical skills (15 GEO + 18 core) are available as prompts with the same names as the skills. "
     "Load the matching skill prompt before you write analysis, reports, proposals, or comparisons. "
     "Read skill files and resources only when a skill asks for them."
 )

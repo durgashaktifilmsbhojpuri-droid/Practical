@@ -143,6 +143,45 @@ Resources:
 
 The master skill prompt and `assessing-ai-visibility` still describe the full audit workflow and the 5 parallel subagents. The MCP tools give the data. The model still writes the analysis, report, proposal, and comparison.
 
+## Deploy to Vercel (HTTPS endpoint)
+
+practical-mcp ships an ASGI app in `api/index.py` that uses the streamable-http transport. Vercel serves it at `https://<your-domain>/mcp`.
+
+### One-time setup (recommended: repo root)
+
+This avoids the `../skills` copy dependency entirely, because skills already live at `./skills` of the repository root.
+
+1. Push the repository to GitHub.
+2. In Vercel, create a new project and import the repo.
+3. Leave **Root Directory** empty (repository root).
+4. Set **Framework Preset** to `Other`.
+5. Leave **Build Command**, **Output Directory**, and **Install Command** at their defaults (Vercel reads `requirements.txt` and serves `api/index.py`).
+6. Add a custom domain `xyz.com` in the project's **Domains** tab and follow the DNS instructions.
+
+### Alternative (root = practical-mcp)
+
+If you prefer to set **Root Directory** to `practical-mcp`, keep the `buildCommand` in `practical-mcp/vercel.json`. It copies `../skills` into the bundle at build time. This depends on the parent folder being available during build; if the copy fails, skill discovery falls back to any `skills/` folder found nearby, otherwise the server starts with no skills.
+
+### Environment variables (Vercel dashboard)
+
+- `PRACTICAL_MCP_SKILLS_DIR` (optional, defaults to the bundled `skills/` folder)
+- `GEO_PROSPECTS_DIR` (optional; on Vercel the default is `/tmp/.geo-prospects`, which is ephemeral)
+- `VERCEL` is set automatically by Vercel.
+
+### Connect an AI client to the deployed server
+
+Use the HTTPS URL instead of a local command:
+
+- Claude Desktop: add a server entry with `"url": "https://xyz.com/mcp"` (if supported) or use the client's "Custom MCP server" field.
+- Cursor / Codex: same URL in their MCP settings.
+- Test with the MCP Inspector: `npx @modelcontextprotocol/inspector https://xyz.com/mcp`
+
+### Limits on Vercel
+
+- CRM prospects are stored in `/tmp` and do not persist between invocations. Use an external database for real prospect tracking.
+- Vercel serverless functions have a request timeout (10s on the free tier). Long-running tool calls may fail.
+- Cold starts add latency to the first request.
+
 ## Environment variables
 
 | Variable | Default | Use |

@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "buildCommand": "cp -r ../skills ./skills 2>/dev/null || true",
+  "routes": [
+    { "src": "/(.*)", "dest": "/api/index.py" }
+  ]
+}
