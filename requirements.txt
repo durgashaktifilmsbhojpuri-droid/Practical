@@ -1,0 +1,6 @@
+mcp==2.4.0
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.2.1
+starlette==1.11.2
+uvicorn==0.58.0
